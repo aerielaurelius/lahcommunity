@@ -421,7 +421,7 @@ async function saveProfile(){const a=await sb.from('profiles').update({display_n
 const TAB={home:'h',joingroup:'h',members:'c',admins:'c',partners:'c',board:'c',attend:'a',quiz:'a',shop:'a',transfer:'a',redeem:'a',guess:'a',news:'i',rules:'i',card:'u',profile:'u',login:'u',join:'u',admreg:'c',admin:'x'};
 const SUB=()=>({c:[['members','Member'],['admins','Admin'],['partners','Partner'],['board','Peringkat']],a:[['attend','Absensi'],['quiz','Kuis'],['shop','Shop'],['transfer','Transfer'],['redeem','Redeem'],['guess','Game']],i:[['news','Pengumuman'],['rules','Aturan']],u:P?[['card','Kartu'],['profile','Profil']]:[['login','Masuk'],['join','Daftar']]});
 const tabOf=()=>CUR==='card'&&ARG?'c':TAB[CUR];
-function go(id,arg,pop){if(id==='account')id=P?'card':'login';if(!F[id])id='home';if(id==='admin'&&!(P&&P.role==='owner'))id='home';if(P&&(id==='login'||id==='join'))id='card';{const o=$('md');if(o)o.remove()}if(id==='admin'&&!arg){AT='';AM=null;AO=null}ARG=arg||null;CUR=id;
+function go(id,arg,pop){if(id==='account')id=P?'card':'login';if(!F[id])id='home';if(!P&&id!=='login'&&id!=='join')id='login';if(id==='admin'&&!(P&&P.role==='owner'))id='home';if(P&&(id==='login'||id==='join'))id='card';{const o=$('md');if(o)o.remove()}if(id==='admin'&&!arg){AT='';AM=null;AO=null}ARG=arg||null;CUR=id;
  const hs=history.state||{},st={arg:ARG};
  if(pop===1){if(location.hash!=='#'+id)history.replaceState(st,'','#'+id)}
  else if(pop==='init'||hs.m||location.hash==='#'+id)history.replaceState(st,'','#'+id);
@@ -430,7 +430,7 @@ function go(id,arg,pop){if(id==='account')id=P?'card':'login';if(!F[id])id='home
 function R(){
  if(CUR!=='guess')gStop();
  const t=tabOf(),items=[['h','home','Beranda','home'],['c','users','Komunitas','members'],['a','zap','Aktivitas','attend'],['i','bell','Info','news'],['u','user','Akun',P?'card':'login']];if(P&&P.role==='owner')items.push(['x','shield','Admin','admin']);
- $('nv').innerHTML=items.map(x=>`<button data-go="${x[3]}" class="${x[0]===t?'on':''}"><i>${ic(x[1])}</i>${x[2]}</button>`).join('');
+ $('nv').style.display=P?'':'none';$('nv').innerHTML=items.map(x=>`<button data-go="${x[3]}" class="${x[0]===t?'on':''}"><i>${ic(x[1])}</i>${x[2]}</button>`).join('');
  const s=SUB()[t];$('seg').style.display=s?'':'none';$('seg').innerHTML=s?s.map(x=>`<button data-go="${x[0]}" class="${x[0]===CUR&&!(CUR==='card'&&ARG)?'on':''}">${x[1]}</button>`).join(''):'';
  $('me').innerHTML=P?av(P,1):ic('user');$('th').innerHTML=ic(isDk()?'sun':'moon',18);$('sn').innerHTML=ic(SO?'vol':'mute',18);
  const el=$('v');el.className='in';el.innerHTML='';F[CUR]();void el.offsetWidth;
@@ -598,7 +598,7 @@ F.news=()=>{$('v').innerHTML=(CFG.news||DN).map(n=>`<div class="card" style="bor
 F.rules=()=>{let r=CFG.rules||DR;if(!r.some(x=>x[0]==='#')&&r[0]===DR[1])r=DR;const S=[];r.forEach(x=>{if(x[0]==='#')S.push({t:x.replace(/^#+\s*/,''),i:[]});else{if(!S.length)S.push({t:'Aturan Grup',i:[]});S[S.length-1].i.push(x)}});let n=0;$('v').innerHTML=`<div class="card c"><h2 style="margin:0">Hukum Para Penjelajah</h2><p class="mu sm">Dibaca, dipahami, dipatuhi.</p></div>`+S.map(z=>`<div class="card sec"><h3>${E(z.t)}</h3>${z.i.map(x=>`<div class="rl"><b>${++n}</b><p>${E(x)}</p></div>`).join('')}</div>`).join('')};
 
 /* ---------- Masuk, Daftar, Join Grup ---------- */
-F.login=()=>{$('v').innerHTML=`<div class="card"><h2>Selamat datang kembali</h2><label style="margin-top:0">Username</label><input id="lu" autocapitalize="none" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password"><div class="err" id="le"></div><button class="btn w" data-act="login">Masuk</button><p class="c mu sm" style="margin-top:12px">Belum punya akun? <a href="#join" data-go="join" style="color:var(--a);font-weight:800">Daftar</a></p></div>`;$('lp').onkeydown=e=>{if(e.key==='Enter')$('lu').closest('.card').querySelector('[data-act=login]').click()}};
+F.login=()=>{$('v').innerHTML=`<div class="card"><p class="mu sm" style="margin:0 0 6px;letter-spacing:2px">LOW ANIME HORIZON</p><h2>Selamat datang kembali</h2><p class="mu sm" style="margin:-4px 0 6px">Masuk dulu untuk membuka komunitas. Belum punya akun? Daftar dan buat Member Card-mu.</p><label style="margin-top:0">Username</label><input id="lu" autocapitalize="none" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password"><div class="err" id="le"></div><button class="btn w" data-act="login">Masuk</button><p class="c mu sm" style="margin-top:12px">Belum punya akun? <a href="#join" data-go="join" style="color:var(--a);font-weight:800">Daftar</a></p></div>`;$('lp').onkeydown=e=>{if(e.key==='Enter')$('lu').closest('.card').querySelector('[data-act=login]').click()}};
 let RS=1;
 F.join=()=>{if(CFG.lock)return $('v').innerHTML=`<div class="card c">Pendaftaran sedang ditutup oleh admin. Coba lagi nanti atau hubungi admin.</div>`;RS=1;
  $('v').innerHTML=`<div class="card"><div class="rp"><div class="bar"><i id="rf" style="width:33%"></i></div><div class="rl3"><span id="r1" class="on">1. Akun</span><span id="r2">2. Profil</span><span id="r3">3. Minat</span></div></div>
