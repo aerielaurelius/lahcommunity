@@ -640,7 +640,7 @@ let SO=true,AC=null,MG=null;try{SO=localStorage.getItem('lah_snd')!=='0'}catch(e
 const tn=(f,t,d,ty,vl,fe)=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=3;const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=8;cp.ratio.value=8;MG.connect(cp);cp.connect(AC.destination)}catch(e){return}}if(AC.state==='suspended')AC.resume();const st=AC.currentTime+t;
  if(ty==='noise'){const n=Math.max(1,Math.floor(AC.sampleRate*d)),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const sr=AC.createBufferSource();sr.buffer=b;const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=f;const g=AC.createGain();g.gain.value=vl||.5;sr.connect(fl);fl.connect(g);g.connect(MG);sr.start(st);return}
  const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,st);if(fe)o.frequency.exponentialRampToValueAtTime(fe,st+d);g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(vl||.1,st+.008);g.gain.exponentialRampToValueAtTime(.0001,st+d);o.connect(g);g.connect(MG);o.start(st);o.stop(st+d+.02)};
-const FX={shot:[[7000,0,.1,'noise',.95],[1400,0,.35,'noise',.7],[170,0,.3,'sine',.9,40],[1000,.01,.14,'sawtooth',.14,160],[600,.1,.55,'noise',.14]],glass:[[9000,0,.65,'noise',.7],[5000,.04,.5,'noise',.5],[3000,.1,.4,'noise',.3],[2349,.02,.22,'triangle',.28],[3136,.07,.2,'triangle',.25],[4186,.12,.18,'triangle',.22],[2637,.19,.2,'triangle',.2],[3951,.27,.16,'triangle',.18]],hit:[[520,0,.06,'triangle',.25],[300,.04,.14,'triangle',.22],[110,0,.18,'sine',.7,45]],click:[[700,0,.06,'triangle',.14]],nav:[[520,0,.07,'sine',.15],[780,.05,.09,'sine',.13]],xp:[[660,0,.08,'triangle'],[880,.08,.1,'triangle'],[1180,.16,.16,'triangle']],lvl:[[523,0,.12,'square',.1],[659,.12,.12,'square',.1],[784,.24,.12,'square',.1],[1046,.36,.3,'square',.12]],win:[[587,0,.1,'triangle'],[740,.1,.1,'triangle'],[880,.2,.1,'triangle'],[1175,.3,.25,'triangle']],lose:[[300,0,.15,'sawtooth',.12],[200,.15,.3,'sawtooth',.12]]};
+const FX={shot:[[7000,0,.1,'noise',.95],[1400,0,.35,'noise',.7],[170,0,.3,'sine',.9,40],[1000,.01,.14,'sawtooth',.14,160],[600,.1,.55,'noise',.14]],glass:[[9000,0,.65,'noise',.7],[5000,.04,.5,'noise',.5],[3000,.1,.4,'noise',.3],[2349,.02,.22,'triangle',.28],[3136,.07,.2,'triangle',.25],[4186,.12,.18,'triangle',.22],[2637,.19,.2,'triangle',.2],[3951,.27,.16,'triangle',.18]],hit:[[520,0,.06,'triangle',.25],[300,.04,.14,'triangle',.22],[110,0,.18,'sine',.7,45]],click:[[700,0,.06,'triangle',.14]],nav:[[520,0,.07,'sine',.15],[780,.05,.09,'sine',.13]],xp:[[660,0,.08,'triangle'],[880,.08,.1,'triangle'],[1180,.16,.16,'triangle']],lvl:[[523,0,.12,'square',.1],[659,.12,.12,'square',.1],[784,.24,.12,'square',.1],[1046,.36,.3,'square',.12]],win:[[587,0,.1,'triangle'],[740,.1,.1,'triangle'],[880,.2,.1,'triangle'],[1175,.3,.25,'triangle']],lose:[[300,0,.15,'sawtooth',.12],[200,.15,.3,'sawtooth',.12]],tx:[[900,0,.05,'square',.09,500],[420,0,.1,'triangle',.2,260],[2400,0,.03,'noise',.3]],to:[[500,0,.14,'sine',.2,780],[1000,.02,.09,'sine',.08],[2000,0,.03,'noise',.25]],tdraw:[[440,0,.14,'triangle',.14],[392,.14,.14,'triangle',.14],[330,.28,.3,'triangle',.14]],tinv:[[660,0,.1,'sine',.15],[880,.1,.1,'sine',.15],[660,.22,.1,'sine',.15],[990,.32,.18,'sine',.15]]};
 const sfx=n=>{if(SO&&FX[n])FX[n].forEach(a=>tn(...a))};
 const emb=(c,ch)=>`<svg class="em" viewBox="0 0 64 64" style="color:${c}"><circle class="rg" cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/><polygon points="32,10 52,32 32,54 12,32" fill="none" stroke="currentColor" stroke-width="2"/><text x="32" y="39" text-anchor="middle" font-size="20">${ch}</text></svg>`;
 const nf=(n,d)=>{try{d['form-name']=n;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()}).catch(()=>{})}catch(e){}};
@@ -713,8 +713,9 @@ F.home=()=>{let h='';const l=P&&lvl(P.xp);
  const ok0=!!P&&P.status==='active',dn=!!P&&P.last===today(),fc=!!P&&P.free===today(),
  qa=P?[{g:'quiz',i:'game',t:'Kuis'},{g:'shooter',i:'zap',t:'Shooter'},{g:'shop',i:'bag',t:'Shop'},{g:'transfer',i:'card',t:'Transfer'},{g:'redeem',i:'users',t:'Redeem'},{g:'board',i:'cup',t:'Peringkat'}]:[{g:'join',i:'user',t:'Daftar'},{g:'login',i:'user',t:'Masuk'}];
  h+=`<h2 style="margin:4px 2px 10px">Aksi cepat</h2><div class="tiles">${qa.map(x=>`<button class="tile${x.done?' done':''}" ${x.a?`data-act="${x.a}"`:`data-go="${x.g}"`}><i>${ic(x.i,22)}${x.dot?'<b class="dot"></b>':''}</i>${E(x.t)}</button>`).join('')}</div>`;
+ if(ok0)h+=`<h2 style="margin:14px 2px 10px">Leaderboard</h2><div id="lbsw" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:14px">${lbSlides()}</div>`;
  const r=rec();h+=mitraHome()+`<div class="card rcm"><span class="chip" style="color:var(--a)">REKOMENDASI HARI INI</span><h3 style="margin:8px 0 2px">${E(r[0])}</h3><div class="mu sm">${E(r[1])}</div><p style="margin:8px 0 12px">${E(r[2])}</p><button class="btn s sm" data-act="share">Ajak teman</button></div><div class="card sb"><div class="stats" id="st"><div><b>–</b><span>Member</span></div><div><b>–</b><span>Staf</span></div><div><b>–</b><span>Kuis</span></div><div><b>–</b><span>Absen</span></div></div></div>`;
- $('v').innerHTML=h;requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=document.querySelector('.rg');if(c)c.style.strokeDashoffset=c.dataset.o}));
+ $('v').innerHTML=h;if(ok0&&!BRL&&(!BRD||Date.now()-BRD.t>60000))bRushLoad();requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=document.querySelector('.rg');if(c)c.style.strokeDashoffset=c.dataset.o}));
  sb.rpc('lah_site_stats').then(r=>{const d=r.data;if(r.error||!d||!$('st'))return;$('st').innerHTML=[[d.members,'Member'],[d.staff,'Staf'],[d.quizzes,'Kuis'],[d.checkins_today,'Absen hari ini']].map(x=>`<div><b>${x[0]??'–'}</b><span>${x[1]}</span></div>`).join('')})};
 
 /* ---------- Komunitas ---------- */
@@ -735,9 +736,16 @@ const openPartner=id=>{const p=PL().find(x=>x&&x.id===id&&x.n);if(!p)return;clos
    Tiap kategori dinormalisasi terhadap pemain terbaik (akar kuadrat, supaya selisih
    ekstrem tidak membuat satu kategori mendominasi): poin = bobot x sqrt(nilai / nilai_terbaik). */
 let BT='all',BRD=null,BRL=false;
-const BW={lv:40,rs:30,sh:30};
+const BW={lv:50,rs:50,sh:50,tt:50,mn:50,dc:50};
+const stk=m=>m.last===today()||m.last===yest()?m.streak:0;
+const act=()=>Object.values(ACC).filter(m=>m.status==='active');
+const topBy=(get,sub)=>act().map(m=>({m,val:get(m),sub:sub(m)})).filter(x=>x.val>0).sort((a,b)=>b.val-a.val||b.m.xp-a.m.xp).slice(0,100);
+const ttMap=()=>{const o={};((BRD&&BRD.tt)||[]).forEach(x=>o[x.user_id]=+x.wins||0);return o};
+const mnRows=()=>topBy(m=>m.pts,m=>`LVL ${lvl(m.xp).lv}`);
+const dcRows=()=>topBy(stk,m=>`LVL ${lvl(m.xp).lv}`);
+const ttRows=()=>{const T=ttMap();return topBy(m=>T[m.uid]||0,()=>'Menang duel')};
 const bMd=['🥇','🥈','🥉'];
-const bTabs=()=>`<div class="seg">${[['all','Top All'],['lv','Top Level'],['sh','Horizon Shooter'],['rs','Anime Rush']].map(x=>`<button data-act="btab" data-a="${x[0]}" class="${x[0]===BT?'on':''}">${x[1]}</button>`).join('')}</div>`;
+const bTabs=()=>`<div class="seg">${[['all','Top Global'],['mn','Top Money'],['lv','Top Level'],['sh','Horizon Shooter'],['rs','Anime Rush'],['tt','TicTacToe'],['dc','Daily Claim']].map(x=>`<button data-act="btab" data-a="${x[0]}" class="${x[0]===BT?'on':''}">${x[1]}</button>`).join('')}</div>`;
 /* rows: [{m, val, sub}] -> podium + daftar (gaya Anime Rush) */
 const lbHTML=(rows,unit,empty)=>{const t=rows.slice(0,3);
  const pod=[1,0,2].map(k=>{const x=t[k],m=x&&x.m;return m?`<button class="pc p${k+1}" data-go="card" data-arg="${E(m.user)}"><span class="md1">${bMd[k]}</span>${av(m)}<b>${NM(m)}</b><span class="xpv">${fmt(x.val)} ${unit}</span><span class="pk2">${RB(rank(lvl(m.xp).lv))}${m.tier||m.mitra?TBM(m,0,1):''}</span></button>`:'<div></div>'}).join('');
@@ -746,16 +754,24 @@ const lbHTML=(rows,unit,empty)=>{const t=rows.slice(0,3);
 const shRows=()=>Object.values(ACC).filter(m=>m.status==='active').map(m=>{const s=ST[m.uid]||{},k=+s.kills||0,d=+s.deaths||0;return{m,k,d,val:k,sub:`${k} kill · ${d} mati · K/D ${d?(k/d).toFixed(2):k.toFixed(2)}`}}).filter(x=>x.k>0).sort((a,b)=>b.k-a.k||a.d-b.d).slice(0,100);
 const shBoardHTML=()=>lbHTML(shRows(),'kill','Belum ada kill. Jadilah yang pertama!');
 const allRows=()=>{
- const A=Object.values(ACC).filter(m=>m.status==='active'),RS={};
- ((BRD&&BRD.week)||[]).forEach(x=>RS[x.user_id]=x);
- const mx={lv:1,rs:1,sh:1};
- A.forEach(m=>{mx.lv=Math.max(mx.lv,m.xp);mx.sh=Math.max(mx.sh,+(ST[m.uid]||{}).kills||0);mx.rs=Math.max(mx.rs,+(RS[m.uid]||{}).score||0)});
- const f=(v,M,w)=>w*Math.sqrt(Math.max(0,v)/M);
- return A.map(m=>{const k=+(ST[m.uid]||{}).kills||0,r=+(RS[m.uid]||{}).score||0,
-  a=f(m.xp,mx.lv,BW.lv),b=f(r,mx.rs,BW.rs),c=f(k,mx.sh,BW.sh);
-  return{m,val:Math.round((a+b+c)*10)/10,sub:`LVL ${lvl(m.xp).lv} · Rush ${fmt(r)} · ${k} kill`}}).filter(x=>x.val>0).sort((x,y)=>y.val-x.val||y.m.xp-x.m.xp).slice(0,100)};
-const bInfo=()=>`<details class="card" style="padding:12px 16px;margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:13px;color:var(--a)">Cara hitung Top All</summary><p class="sm mu" style="margin:8px 0 0">Skor gabungan maksimal 100 poin:<br>• Level/EXP: ${BW.lv} poin<br>• Anime Rush (skor minggu ini): ${BW.rs} poin<br>• Horizon Shooter (jumlah kill): ${BW.sh} poin<br>Tiap kategori dibandingkan dengan pemain terbaiknya (pakai akar kuadrat, jadi selisih jauh tidak membuat satu kategori mendominasi). Main di semua game = peluang menang lebih besar.</p></details>`;
-async function bRushLoad(){if(BRL)return;BRL=true;let d=[],err='';try{const q=await sb.rpc('lah_rush_board',{p_period:'week'});if(q.error)throw q.error;d=q.data||[]}catch(x){err=rErr(x)}BRL=false;BRD={week:d,err,t:Date.now()};if(CUR==='board'&&(BT==='all'))F.board()}
+ const A=act(),RS={},T=ttMap();
+ ((BRD&&BRD.week)||[]).forEach(x=>RS[x.user_id]=+x.score||0);
+ const V=m=>({lv:m.xp,rs:RS[m.uid]||0,sh:+(ST[m.uid]||{}).kills||0,tt:T[m.uid]||0,mn:m.pts,dc:stk(m)});
+ const mx={};A.forEach(m=>{const v=V(m);for(const k in BW)mx[k]=Math.max(mx[k]||1,v[k])});
+ return A.map(m=>{const v=V(m);let p=0;for(const k in BW)p+=BW[k]*Math.sqrt(Math.max(0,v[k])/mx[k]);
+  return{m,val:Math.round(p*10)/10,sub:`LVL ${lvl(m.xp).lv} · ${v.sh} kill · ${v.tt} menang`}}).filter(x=>x.val>0).sort((x,y)=>y.val-x.val||y.m.xp-x.m.xp).slice(0,100)};
+const bInfo=()=>`<details class="card" style="padding:12px 16px;margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:13px;color:var(--a)">Cara hitung Top Global</summary><p class="sm mu" style="margin:8px 0 0">Maksimal 300 poin, masing-masing 50:<br>• EXP<br>• Anime Rush (skor minggu ini)<br>• Horizon Hunter (kill)<br>• TicTacToe (menang duel lawan pemain)<br>• Money (LH Coin)<br>• Daily Claim (streak absen)<br>Poin dihitung dibanding pemain terbaik tiap kategori (akar kuadrat).</p></details>`;
+async function bRushLoad(){if(BRL)return;BRL=true;
+ const get=async(f,p)=>{try{const q=await sb.rpc(f,p);if(q.error)throw q.error;return{d:q.data||[]}}catch(x){return{d:[],err:rErr(x)}}};
+ const [r,t]=await Promise.all([get('lah_rush_board',{p_period:'week'}),get('lah_ttt_board')]);
+ BRL=false;BRD={week:r.d,tt:t.d,err:r.err,terr:t.err,t:Date.now()};
+ if(CUR==='board'&&(BT==='all'||BT==='tt'))F.board();if(CUR==='home')lbFill()}
+/* Leaderboard geser di menu utama */
+const lbSlides=()=>{const U={};act().forEach(m=>U[m.uid]=m);
+ return[['all','Top Global','poin',allRows()],['mn','Top Money','coin',mnRows()],['lv','Top Level','XP',topBy(m=>m.xp,()=>'')],['sh','Horizon Shooter','kill',shRows()],
+ ['rs','Anime Rush','poin',((BRD&&BRD.week)||[]).filter(x=>U[x.user_id]).map(x=>({m:U[x.user_id],val:+x.score||0}))],['tt','TicTacToe','menang',ttRows()],['dc','Daily Claim','hari',dcRows()]]
+ .map(([k,n,u,r])=>`<div class="card" style="flex:0 0 82%;scroll-snap-align:start;margin:0"><div class="tuh" style="margin-bottom:8px"><h3 style="margin:0">${n}</h3><button class="btn s sm" data-act="lbgo" data-a="${k}">Semua</button></div>${r.slice(0,3).map((x,i)=>`<button class="lr" style="width:100%" data-go="card" data-arg="${E(x.m.user)}"><span class="no">${bMd[i]}</span>${av(x.m)}<div style="min-width:0;overflow:hidden"><b>${NM(x.m)}</b></div><span class="xv" style="margin-left:auto">${fmt(x.val)}<small>${u}</small></span></button>`).join('')||'<p class="mu sm">Belum ada data.</p>'}</div>`).join('')};
+const lbFill=()=>{const el=$('lbsw');if(!el)return;const x=el.scrollLeft;el.innerHTML=lbSlides();el.scrollLeft=x};
 async function bRushTab(){const per=RBP,el=$('bbody');if(!el)return;
  el.innerHTML=`<div class="seg">${[['day','Hari ini'],['week','Minggu ini']].map(x=>`<button data-act="bpr" data-a="${x[0]}" class="${x[0]===per?'on':''}">${x[1]}</button>`).join('')}</div><div id="rbl"><p class="mu c">Loading...</p></div>`;
  try{const q=await sb.rpc('lah_rush_board',{p_period:per});if(q.error)throw q.error;if(CUR!=='board'||BT!=='rs'||RBP!==per||!$('rbl'))return;
@@ -764,11 +780,14 @@ async function bRushTab(){const per=RBP,el=$('bbody');if(!el)return;
   $('rbl').innerHTML=lbHTML(rows,'poin','Belum ada yang main '+(per==='day'?'hari ini':'minggu ini')+'. Jadilah yang pertama!')}
  catch(x){if($('rbl'))$('rbl').innerHTML=`<div class="note">${E(rErr(x))}</div>`}}
 F.board=()=>{if(!P)return $('v').innerHTML=needLogin();
+ if(!BRL&&(!BRD||Date.now()-BRD.t>60000))bRushLoad();
+ if(BT==='mn'){$('v').innerHTML=bTabs()+lbHTML(mnRows(),'coin','Belum ada data.');return}
+ if(BT==='dc'){$('v').innerHTML=bTabs()+lbHTML(dcRows(),'hari','Belum ada streak aktif.');return}
+ if(BT==='tt'){$('v').innerHTML=bTabs()+(BRD&&BRD.terr?`<div class="note">${E(BRD.terr)}</div>`:lbHTML(ttRows(),'menang',BRL?'Loading...':'Belum ada pemenang duel.'));return}
  if(BT==='lv'){const a=Object.values(ACC).filter(m=>m.status==='active').sort((x,y)=>y.xp-x.xp||y.pts-x.pts).slice(0,100).map(m=>({m,val:m.xp,sub:`LVL ${lvl(m.xp).lv} · ${E(TR(m.tier).name)}`}));
   $('v').innerHTML=bTabs()+lbHTML(a,'XP','Belum ada data.');return}
  if(BT==='sh'){$('v').innerHTML=bTabs()+shBoardHTML();return}
  if(BT==='rs'){$('v').innerHTML=bTabs()+'<div id="bbody"></div>';bRushTab();return}
- if(!BRD&&!BRL)bRushLoad();
  const a=allRows();
  $('v').innerHTML=bTabs()+(BRL?'<p class="ldg c sm">Loading...</p>':'')+lbHTML(a,'poin','Belum ada data.')+(BRD&&BRD.err?`<div class="note" style="margin-top:12px">Skor Anime Rush belum bisa dimuat, jadi belum dihitung. ${E(BRD.err)}</div>`:'')+bInfo()};
 
@@ -1419,7 +1438,7 @@ const ACT={
 sb.rpc('lah_shot_preview',{p_target:uid}).then(q=>{if(!SHAIM||SHAIM.uid!==uid)return;if(q.error){SHAIM.err=/function|schema cache|does not exist/i.test(q.error.message||'')?'Shooter v2 belum aktif di server. Jalankan lah_shooter_v2.sql.':(q.error.message||'Gagal memuat peluang');}else SHAIM.p=q.data||{};renderAim()});},
 aimx(){closeAim()},
 zone(z){if(SHAIM){SHAIM.z=z;renderAim()}},
-async shoot(uid){if(!SHAIM||SHAIM.uid!==uid)return;const z=SHAIM.z;const m=Object.values(ACC).find(x=>x.uid===uid);if(!m)return;if(newbLeft(P)>0&&!await askC('Menembak akan menghapus perlindungan member baru milikmu secara permanen. Lanjut?','Tembak'))return;SHAIM=null;const fx=aimFx();const k0=kOf(P);const qp=Promise.resolve(sb.rpc('lah_shoot_v2',{p_target:uid,p_zone:z})).catch(e=>({error:e}));await fx.lock;sfx('shot');document.body.insertAdjacentHTML('beforeend','<div class="shfl"></div>');setTimeout(()=>document.querySelectorAll('.shfl').forEach(e=>e.remove()),320);const q=await qp;if(q.error){fx.abort();if(/function|schema cache|does not exist/i.test(q.error.message||''))throw new Error('Shooter v2 belum aktif di server. Jalankan lah_shooter_v2.sql di Supabase.');throw q.error}const r=q.data||{};fx.finish(r.result!=='miss');INV={...(INV||{}),pistol:+r.pistol||0,bullets:+r.bullets||0,ok:1};SHR={t:Date.now(),name:m.nama||m.user,zone:r.zone,result:r.result,dead:!!r.dead,damage:+r.damage||0,hp:+r.target_hp||0,broke:!!r.broke,heat:+r.heat||0,revenge:!!r.revenge,lc:+r.loot_coin||0,lx:+r.loot_xp||0,bx:+r.boost_xp||0,blk:!!r.blocked,ab:+r.armor_absorbed||0,tb:!!r.theft_blocked};await load();SHR.k0=k0;SHR.k1=kOf(P);if(r.result!=='miss')setTimeout(()=>sfx('hit'),120);sfx(r.result==='miss'?'lose':r.dead?'lvl':'win');if(CUR==='shooter'){$('v').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-4px,2px)'},{transform:'translate(3px,-1px)'},{transform:'none'}],{duration:420})}await shLoad();utLoad()},
+async shoot(uid){if(!SHAIM||SHAIM.uid!==uid)return;const z=SHAIM.z;const m=Object.values(ACC).find(x=>x.uid===uid);if(!m)return;if(newbLeft(P)>0&&!await askC('Menembak akan menghapus perlindungan member baru milikmu secara permanen. Lanjut?','Tembak'))return;SHAIM=null;const fx=aimFx();const k0=kOf(P);const qp=Promise.resolve(sb.rpc('lah_shoot_v2',{p_target:uid,p_zone:z})).catch(e=>({error:e}));await fx.lock;sfx('shot');document.body.insertAdjacentHTML('beforeend','<div class="shfl"></div>');setTimeout(()=>document.querySelectorAll('.shfl').forEach(e=>e.remove()),320);const q=await qp;if(q.error){fx.abort();if(/function|schema cache|does not exist/i.test(q.error.message||''))throw new Error('Shooter v2 belum aktif di server. Jalankan lah_shooter_v2.sql di Supabase.');throw q.error}const r=q.data||{};fx.finish(r.result!=='miss');INV={...(INV||{}),pistol:+r.pistol||0,bullets:+r.bullets||0,ok:1};SHR={t:Date.now(),name:m.nama||m.user,zone:r.zone,result:r.result,dead:!!r.dead,damage:+r.damage||0,hp:+r.target_hp||0,broke:!!r.broke,heat:+r.heat||0,revenge:!!r.revenge,lc:+r.loot_coin||0,lx:+r.loot_xp||0,bx:+r.boost_xp||0,blk:!!r.blocked,ab:+r.armor_absorbed||0,tb:!!r.theft_blocked};await load();SHR.k0=k0;SHR.k1=kOf(P);if(r.result!=='miss')setTimeout(()=>sfx('hit'),120);sfx(r.result==='miss'?'lose':r.dead?'lvl':'win');if(CUR==='shooter'){$('v').animate([{transform:'translate(0,0)'},{transform:'translate(-6px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-4px,2px)'},{transform:'translate(3px,-1px)'},{transform:'none'}],{duration:420})}await shLoad();utLoad();mmLoad()},
  stadd(k){stSet(k,STD[k]+1);stRe()},
  stsub(k){stSet(k,STD[k]-1);stRe()},
  async streset(){const s0=ST_OF(P);if(!(s0.str+s0.def+s0.agi+s0.luk)){const dd=stDraft()!==0;STD=STZ();stRe();toast(dd?'Perubahan dibatalkan':'Atribut sudah 0');return}if(!await askC('Reset semua atribut ke 0?\nSemua poin dikembalikan dan bisa dibagikan ulang.','Reset',1))return;const q=await sb.rpc('lah_stat_reset');if(q.error){if(/function|schema cache|does not exist/i.test(q.error.message||''))throw new Error('Reset atribut belum aktif di server. Jalankan lah_stat_reset.sql di Supabase.');throw q.error}STD=STZ();await load();sfx('click');R();toast('Atribut direset ke 0')},
@@ -1495,7 +1514,7 @@ async shoot(uid){if(!SHAIM||SHAIM.uid!==uid)return;const z=SHAIM.z;const m=Objec
   else if(a==='reset'){CFG.rules=CFG.news=CFG.admins=null;CFG.lock=false;await cfgSave();t='Konten direset'}
   MSG=CUR==='admin'?(t||''):'';if(t&&CUR!=='admin')toast(t);await load();R()}
 };
-Object.assign(ACT,{mmplay:()=>mmPlay(),mmresume:()=>{if(MMS&&MMS.target)mmShow(MMS.target)},mmbuy:()=>mmBuy(),mmaim:uid=>{mmClose();ACT.aim(uid)},mmclose:()=>mmClose(),shhelp:()=>shHelp()});
+Object.assign(ACT,{mmplay:()=>mmPlay(),mmresume:async()=>{await mmLoad();const t=MMS&&MMS.target,uid=t&&typeof t==='object'?(t.uid||t.target_id||t.id||t.user_id):t;if(!uid){toast('Lawan sudah kedaluwarsa. Tekan Play untuk cari lawan baru.');return}if(!Object.values(ACC).some(x=>x.uid===uid))await load();mmShow(uid)},mmbuy:()=>mmBuy(),mmaim:uid=>{mmClose();ACT.aim(uid)},mmclose:()=>mmClose(),shhelp:()=>shHelp()});
 Object.assign(ACT,{btyopen:()=>bountyOpen(),btyclose:()=>btyClose(),btyview:a=>{BTM=a==='cert'?'cert':'main';btyRender()},btybuy:()=>btyBuy(),btyclaim:()=>btyClaim(false),btyaim:async uid=>{if(!Object.values(ACC).some(x=>x.uid===uid))await load();if(!Object.values(ACC).some(x=>x.uid===uid))throw new Error('Data buronan belum termuat. Muat ulang halaman lalu coba lagi.');btyClose();ACT.aim(uid)},async btycopy(s){try{await navigator.clipboard.writeText(s);toast('Nomor seri disalin: '+s)}catch(e){toast('Salin manual: '+s)}}});
 /* klaim otomatis: bungkus ACT.shoot tanpa mengubah kodenya */
 {const _sh=ACT.shoot;ACT.shoot=async uid=>{const b=BTY&&BTY.bounty,hunt=!!(b&&BTY.cert&&b.target_id===uid&&b.status==='active');await _sh(uid);if(hunt&&SHR&&SHR.dead&&SHR.result!=='miss')await btyClaim(true)}}
@@ -1561,6 +1580,7 @@ Object.assign(ACT,{
  anpick(a){ASEL=a||null;rView()},
  rbp(a){RBP=a;rBoard()},
  hsrx(){SHR=null;F.shooter()},
+ lbgo(k){BT=k;go('board')},
  btab(a){BT=a;if(a==='all')BRD=null;F.board()},
  bpr(a){RBP=a;F.board()},
  ragain(){RUSH={state:'idle'};R()},
@@ -1696,6 +1716,7 @@ const draw=()=>{const w=$('ttt');if(!w)return;const g=L.find(x=>x.id===cur);let 
  else h=`<div class="hero"><div class="chips"><span class="ch">DUEL NEON</span></div><h1>Neon TicTacToe</h1><p style="margin:0">Menang: ${{3:50,6:100,9:150,12:200}[sz]} EXP · ${{3:200,6:400,9:600,12:800}[sz]} LH Coin</p></div><div class="card"><h3>Pilih grid</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0">${[3,6,9,12].map(n=>`<button class="btn sm${n===sz?'':' s'}" data-x="size" data-v="${n}">${n}×${n}</button>`).join('')}</div><button class="btn w" data-x="bot">▶ Lawan Bot</button></div><div class="card"><h3>Duel member</h3><label>Username lawan</label><input id="tu" autocapitalize="none"><label>Taruhan LH Coin</label><input id="tb" type="number" inputmode="numeric" value="100"><button class="btn w" style="margin-top:12px" data-x="inv">Kirim undangan</button></div>`
   +L.map(x=>`<div class="row"><div><b>${x.size}×${x.size} vs ${x.bot?'Bot':'@'+E(x.opp)}</b><span class="mu sm">${x.status==='wait'?(x.me===2?'Mengundangmu':'Menunggu'):x.status==='play'?'Berlangsung':'Selesai'}${x.bet?' · '+fmt(x.bet):''}</span></div>${x.status==='wait'&&x.me===2?`<button class="btn sm" data-x="yes" data-v="${x.id}">Terima</button><button class="btn s sm" data-x="no" data-v="${x.id}">Tolak</button>`:`<button class="btn s sm" data-x="open" data-v="${x.id}">Buka</button>`}</div>`).join('');
  const key=JSON.stringify([cur,L.map(x=>({...x,stale:x.stale})),sz]);if(key===last)return;last=key;
+ if(g&&old[g.id]&&old[g.id]!==g.board){const o=old[g.id];let nx=0,no=0;for(let i=0;i<g.board.length;i++)if(o[i]!==g.board[i]){if(g.board[i]==='1')nx=1;else if(g.board[i]==='2')no=1}if(nx)sfx('tx');if(no)setTimeout(()=>sfx('to'),nx?90:0)}
  if(g)old[g.id]=g.board;
  const keep=['tu','tb'].map(i=>[i,$(i)&&$(i).value]);w.firstChild.innerHTML=h;keep.forEach(([i,v])=>{if(v&&$(i))$(i).value=v});if(g&&g.status==='done'&&g.winner)line(w,g)};
 const winCells=g=>{const n=g.size,k=n===3?3:n===6?4:5,c=String(g.winner),b=g.board;
@@ -1711,18 +1732,18 @@ const line=(w,g)=>{const e=winCells(g),t=w.querySelector('.tg3');if(!e||!t)retur
  const col=g.winner===1?'#22d3ee':'#ff2da6',ln=c=>`<line class="${c}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" pathLength="1"/>`;
  t.insertAdjacentHTML('beforeend',`<svg class="tln${drawn[g.id]?'':' go'}" style="--n:${col}">${ln('h')}${ln('m')}${ln('c')}</svg>`);drawn[g.id]=1};
 const popped={};
-const result=g=>{if(popped[g.id])return;popped[g.id]=1;setTimeout(()=>{if(!$('ttt'))return;const win=g.winner===g.me,draw_=g.winner===0;
+const result=g=>{if(popped[g.id])return;popped[g.id]=1;setTimeout(()=>{if(!$('ttt'))return;const win=g.winner===g.me,draw_=g.winner===0;sfx(draw_?'tdraw':win?'win':'lose');
  const p=document.createElement('div');p.className='tpp '+(draw_?'d':win?'w':'l');
  const chip=win?(g.xp?[`+${g.xp} EXP`,`+${fmt(g.coin)} LH Coin`]:['Batas hadiah harian tercapai']).concat(g.bet?[`Pot +${fmt(g.bet*2)}`]:[]):g.bet?[draw_?'Taruhan kembali':`−${fmt(g.bet)} LH Coin`]:[];
  const conf=win?[...Array(36)].map((_,i)=>`<s style="left:${Math.random()*100}%;background:${['#22d3ee','#ff2da6','#facc15','#a855f7'][i%4]};animation-delay:${Math.random()*.8}s;animation-duration:${1.6+Math.random()*1.4}s"></s>`).join(''):'';
  p.innerHTML=`${conf}<div class="bx"><div class="ry"></div><h2>${draw_?'Seri':win?'Menang!':'Kalah'}</h2><div class="rw">${chip.map((c,i)=>`<span style="animation-delay:${.3+i*.18}s">${c}</span>`).join('')||'<p>Coba lagi, pasti bisa.</p>'}</div>${g.bot?'<button class="btn w" data-r="1">Main lagi</button>':''}<button class="btn s w" data-r="0">Lihat papan</button></div>`;
  p.onclick=e=>{const r=e.target.dataset.r;if(r===undefined)return;p.remove();if(r==='1'){sz=g.size;cur=null;draw();$('ttt').querySelector('[data-x=bot]').click()}};document.body.appendChild(p)},g.winner?900:300)};
 let sq=0;const sync=async()=>{if(!AUTH)return;const m=++sq,d=await q('lah_ttt_state')||[];if(m!==sq)return;
- d.forEach(x=>{if(x.status==='wait'&&x.me===2&&!seen[x.id]){seen[x.id]=1;toast('@'+x.opp+' menantangmu TicTacToe!')}
+ d.forEach(x=>{if(x.status==='wait'&&x.me===2&&!seen[x.id]){seen[x.id]=1;sfx('tinv');toast('@'+x.opp+' menantangmu TicTacToe!')}
   if(x.status==='done'&&seen['p'+x.id]){delete seen['p'+x.id];if($('ttt')&&x.id===cur)setTimeout(()=>result(x),0);load().catch(()=>{})}if(x.status!=='done')seen['p'+x.id]=1});L=d;draw()};
 F.ttt=()=>{if(!P)return $('v').innerHTML=needLogin();if(P.status!=='active')return $('v').innerHTML=needActive();
  $('v').innerHTML='<div id="ttt"><div></div></div>';const w=$('ttt');last='';draw();sync().catch(e=>toast(e.message));
- w.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||busy)return;e.stopPropagation();const x=b.dataset.x,v=b.dataset.v;
+ w.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||busy)return;e.stopPropagation();const x=b.dataset.x,v=b.dataset.v;if(x!=='mv')sfx('click');
   if(x==='size'){sz=+v;draw();return}if(x==='back'){cur=null;draw();return}if(x==='open'){cur=v;draw();return}
   busy=1;try{
    if(x==='bot'||x==='inv'){const u=$('tu').value.trim();if(x==='inv'&&!u)throw new Error('Isi username lawan.');cur=await q('lah_ttt_new',{p_size:sz,p_opp:x==='inv'?u:null,p_bet:x==='inv'?Math.floor(+$('tb').value):0})}
