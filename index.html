@@ -559,10 +559,53 @@ main{position:relative;z-index:5}
 .pk.open .pkl{display:grid}
 .pkl button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:700;padding:12px;border-radius:12px;cursor:pointer;text-align:left}
 .pkl button.on{background:var(--g);color:#fff}
+#ntn{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:10px;line-height:17px}
+.hd.li{gap:8px}.hd.li .brand{flex:1}.hd.li .brand small{display:none}
+.hd.li .sbtn{flex:none;width:40px;height:40px;min-width:0;padding:0;margin:0;border-radius:50%;justify-content:center}.hd.li .sbtn span{display:none}
+.hd #me.hud{flex:none;white-space:nowrap;width:auto}.hd #me .lv{white-space:nowrap}.hd #ntb{flex:none}
+#ntp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;justify-content:center;align-items:flex-start;padding:calc(64px + env(safe-area-inset-top)) 12px 12px}
+#ntp .card{width:100%;max-width:440px;max-height:75vh;overflow:auto;margin:0;padding:14px}
+.nth{display:flex;align-items:center;gap:14px;margin-bottom:6px}.nth h3{margin:0;flex:1;font-size:16px}
+.nth button{background:none;border:0;color:var(--a);font:inherit;font-size:13px;font-weight:700;padding:6px 0;cursor:pointer}
+.nti{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bd);color:var(--tx);font:inherit;padding:12px 0 12px 14px;cursor:pointer;position:relative}
+.nti b{display:block;font-size:14px}.nti span{display:block;font-size:13px;color:var(--mu);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nti small{display:block;font-size:11px;color:var(--mu);margin-top:4px;opacity:.8}
+.nti.new::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:var(--a)}
+#askm{position:fixed;inset:0;z-index:1000;background:rgba(5,3,15,.7);display:grid;place-items:center;padding:20px}
+#askm .card{width:100%;max-width:360px;margin:0;padding:20px}#askm h3{margin:0 0 6px}#askm p{margin:0 0 14px;font-size:13px;color:var(--mu)}
+#askm input,#askm textarea{width:100%;box-sizing:border-box;margin:0 0 10px}
+#askm .ab{display:flex;gap:10px;margin-top:6px}#askm .ab .btn{flex:1;margin:0;justify-content:center}
+.seg[data-v=tile]{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible}
+.seg[data-v=tile] button{display:grid;justify-items:center;gap:5px;border-radius:16px;padding:10px 2px;font-size:12px;min-width:0}
+.seg[data-v=cap]{gap:2px}.seg#seg[data-v=cap] button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;min-width:42px;padding:0 10px}
+.seg[data-v=cap] button:not(.on) span{display:none}.seg[data-v=cap] button.on{flex-grow:2.5}
+.seg[data-v=sw]{gap:4px}.seg:not(#seg)[data-v=sw]{background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:4px}
+.seg#seg[data-v=sw]{padding-left:16px;padding-right:16px}.seg[data-v=sw] button{flex:1 1 0;min-width:0;padding:9px 8px}.seg:not(#seg)[data-v=sw] button:not(.on){background:none;border-color:transparent}
+.seg[data-v=line]{gap:0;border-bottom:1px solid var(--bd)}.seg[data-v=line] button{flex:1 1 0;min-width:0;padding:10px 2px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mu)}
+.seg[data-v=line] button.on{background:none;color:var(--tx);border-bottom-color:var(--a)}
+
+/* ===== CUSTOM BADGE ===== */
+.cbdg{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+.bdg{--g1:#fbbf24;--g2:#b45309;--tx:#fff;position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 13px 6px 10px;font-size:11px;font-weight:800;letter-spacing:1px;line-height:1.2;color:var(--tx);text-shadow:0 1px 2px #0008;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:inset 0 0 0 1.5px #fff6;border-radius:99px;white-space:nowrap;text-transform:uppercase}
+.bdg i{font-style:normal;font-size:14px;text-shadow:none}
+.bdg.s-shield{border-radius:6px 6px 16px 16px}.bdg.s-hex{border-radius:0;box-shadow:none;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%);padding-left:14px;padding-right:16px}
+.bdg.s-ticket{border-radius:6px;box-shadow:none;border:1.5px dashed #fffc}
+.bdg.t-emas{--g1:#fcd34d;--g2:#b45309}.bdg.t-neon{--g1:#06b6d4;--g2:#a21caf}.bdg.t-api{--g1:#f97316;--g2:#b91c1c}.bdg.t-es{--g1:#67e8f9;--g2:#1d4ed8}.bdg.t-galaxi{--g1:#7c3aed;--g2:#0f172a}.bdg.t-sakura{--g1:#f9a8d4;--g2:#be185d}.bdg.t-toxic{--g1:#84cc16;--g2:#14532d}.bdg.t-royal{--g1:#4f46e5;--g2:#1e1b4b;--tx:#fde68a}.bdg.t-darah{--g1:#ef4444;--g2:#450a0a}.bdg.t-void{--g1:#3f3f46;--g2:#09090b;--tx:#e9d5ff}.bdg.t-holo{--g1:#22d3ee;--g2:#f472b6}.bdg.t-matrix{--g1:#052e16;--g2:#000;--tx:#4ade80}
+.bdg.a-shine:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-110%);animation:bdsh 2.8s infinite}@keyframes bdsh{55%,to{transform:translateX(110%)}}
+.bdg.a-pulse{animation:bdpu 1.6s ease-in-out infinite}@keyframes bdpu{50%{transform:scale(1.07);filter:brightness(1.25)}}
+.bdg.a-float{animation:bdfl 2.6s ease-in-out infinite}@keyframes bdfl{50%{transform:translateY(-4px)}}
+.bdg.a-rainbow{animation:bdrb 4s linear infinite}@keyframes bdrb{to{filter:hue-rotate(360deg)}}
+.bdg.a-flame i{animation:bdfi .45s ease-in-out infinite alternate}@keyframes bdfi{to{transform:scale(1.25) rotate(8deg)}}
+.bdg.a-flame:after{content:"";position:absolute;left:0;right:0;bottom:-60%;height:120%;z-index:-1;background:radial-gradient(ellipse at 50% 100%,#fde047cc,transparent 70%);animation:bdfm .7s ease-in-out infinite alternate}@keyframes bdfm{to{transform:scaleY(1.35);opacity:.55}}
+.bdg.a-glitch{animation:bdgl 2.4s steps(1) infinite}@keyframes bdgl{0%,86%,to{transform:none}88%{transform:translateX(-3px) skewX(-8deg);filter:hue-rotate(90deg)}92%{transform:translateX(3px) skewX(8deg)}96%{transform:translateX(-1px);filter:invert(.2)}}
+.bdg.a-spark:after{content:"✦  ·  ✧   ·  ✦";position:absolute;inset:0;z-index:-1;display:flex;align-items:center;justify-content:space-around;color:#fff;opacity:.2;animation:bdsp 1.2s ease-in-out infinite alternate}@keyframes bdsp{to{opacity:.85;transform:translateY(-3px)}}
+.bdl{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bdp{padding:18px;border-radius:16px;background:#0f0a2e;display:flex;justify-content:center;margin:0 0 12px}
+.bdck{display:flex!important;gap:8px;align-items:center}.bdck input{width:auto!important;margin:0}
+
 </style></head><body>
 <div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0d0a1f"><div style="text-align:center"><div class="logo" style="font-size:34px;background:linear-gradient(135deg,#a78bfa,#d946ef 55%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent">LAH</div><div class="bl-load"><i></i></div><p class="ldg" style="margin:12px 0 0;font-size:13px;font-weight:700;color:#a99fcb">Loading...</p></div></div>
 <div class="fx" id="fx"><div class="bl b1"></div><div class="bl b2"></div></div>
-<header class="hd"><div class="brand"><span class="logo">LAH</span><small>LOW ANIME HORIZON</small></div><button class="sbtn" data-act="search" aria-label="Cari"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari member atau halaman</span></button><button class="ib" data-act="snd" id="sn" aria-label="Suara"></button><button class="ib" data-act="theme" aria-label="Ganti tema" id="th"></button><button class="ib" id="me" data-go="account" aria-label="Akun"></button></header>
+<header class="hd"><div class="brand"><span class="logo">LAH</span><small>LOW ANIME HORIZON</small></div><button class="sbtn" data-act="search" aria-label="Cari"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari member atau halaman</span></button><button class="ib" data-act="snd" id="sn" aria-label="Suara"></button><button class="ib" data-act="theme" aria-label="Ganti tema" id="th"></button><button class="ib" id="ntb" aria-label="Notifikasi" style="display:none;position:relative;overflow:visible"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="ntn" hidden></b></button><button class="ib" id="me" data-go="account" aria-label="Akun"></button></header>
 <main><div class="seg" id="seg"></div><div id="v"></div></main>
 <nav class="nv" id="nv"></nav><div class="ts" id="ts"></div>
 <form name="lamaran-admin" method="POST" data-netlify="true" hidden><input name="form-name" value="lamaran-admin"><input name="nama"><input name="wa"><input name="umur"><input name="jam_aktif"><input name="pengalaman"><input name="kasus_debat"><input name="kasus_spam"><input name="admin_melanggar"><input name="alasan"></form>
@@ -620,6 +663,10 @@ const ECO=()=>(CFG.settings||{}).economy||{};
 const eN=k=>{const v=ECO()[k];return/^\d+$/.test(String(v))?+v:ECD[k]};
 const eU=k=>{const v=(ECO().util||{})[k];return/^\d+$/.test(String(v))?+v:ECU[k]};
 const eC=k=>{const c=(ECO().cur||{})[k];return c==='lah'||c==='plat'?c:(ECCD[k]||'lah')};
+/* ===== Hadiah Game: angka hadiah bisa diatur Owner (settings.rewards, dibaca juga oleh server) ===== */
+const RGD={shooter:{wound_coin_pct:3,wound_coin_cap:30000,wound_xp_pct:2,wound_xp_cap:20000,kill_coin_pct:5,kill_coin_cap:100000,kill_xp_pct:3,kill_xp_cap:60000,same_target_limit:3},bounty:{coin_min:150000,coin_max:500000,xp_min:1000000,xp_max:5000000},rush:{xp_cap:800,coin_per_correct:30,coin_cap:1500,w1_plat:50,w1_coin:150000,w1_xp:20000,w2_plat:25,w2_coin:75000,w2_xp:10000,w3_plat:10,w3_coin:30000,w3_xp:5000}};
+const rg=(g,k)=>{const x=(((CFG.settings||{}).rewards||{})[g]||{})[k];return/^\d+(\.\d+)?$/.test(String(x))?+x:RGD[g][k]};
+const pcT=x=>Math.round(x*10)/10,fkk=n=>n>=1e6?(+(n/1e6).toFixed(2))+'jt':n>=1e3?(+(n/1e3).toFixed(1))+'rb':''+n;
 const BAL=c=>c==='plat'?P.plat:P.pts,CN=c=>c==='plat'?'Platinum Coin':'LH Coin',CI=c=>c==='plat'?'<i class="cpl"></i>':'<i class="cg"></i>',CAN=(c,p)=>P.role==='owner'||BAL(c)>=p;
 /* ===== Otoritas: izin Co-Owner & Admin diatur Owner (settings.authority); server ikut menegakkan ===== */
 const AUTHD={coowner:{approve:1,ban:1,rules:1,news:1,registration:1},admin:{approve:1,news:1}};
@@ -635,6 +682,13 @@ const bgOK=(b,m)=>b.role==='mitra'?!!m.mitra:b.role?(RK[m.role]||0)>=RK[b.role]:
 const BG=(id,m,force)=>{const b=BGS.find(x=>x.id===id);if(!force&&m.mitra&&(!b||b.id==='arcane'))return'mitra';return b&&(force||bgOK(b,m))?b.id:'arcane'};
 const av=(m,nf,fo,sty)=>{const t=m.tier||0,rc=SPR(m)?RC[m.role]:(t?TC[t]:RC.member);return`<div class="av${t?' ft'+t:''}" style="--rc:${rc}${sty?';'+sty:''}">${safeImg(m.photo)?`<img src="${E(safeImg(m.photo))}" alt="">`:E(Array.from(m.nama||m.user||'?')[0].toUpperCase())}</div>`};
 const isDk=()=>(document.documentElement.dataset.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
+const ask=(title,msg,{ok='Ya',fields}={})=>new Promise(res=>{const old=$('askm');if(old)old.remove();
+ const d=document.createElement('div');d.id='askm';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<form class="card" novalidate><h3>${E(title)}</h3><p>${E(msg)}</p>${(fields||[]).map(f=>f[2]?`<textarea rows="4" maxlength="${f[1]}" placeholder="${E(f[0])}"></textarea>`:`<input maxlength="${f[1]}" placeholder="${E(f[0])}">`).join('')}<div class="ab"><button type="button" class="btn s" data-no>Batal</button><button type="submit" class="btn">${E(ok)}</button></div></form>`;
+ const end=v=>{d.remove();res(v)};
+ d.onclick=e=>{e.stopPropagation();if(e.target===d||e.target.closest('[data-no]'))end(fields?null:false)};
+ d.firstChild.onsubmit=e=>{e.preventDefault();if(!fields)return end(true);const els=[...d.querySelectorAll('input,textarea')],v=els.map(x=>x.value.trim());if(!v[0])return els[0].focus();end(v)};
+ document.body.appendChild(d);if(fields)d.querySelector('input').focus()});
 const toast=t=>{const e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),2600)};
 let SO=true,AC=null,MG=null;try{SO=localStorage.getItem('lah_snd')!=='0'}catch(e){}
 const tn=(f,t,d,ty,vl,fe)=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=3;const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=8;cp.ratio.value=8;MG.connect(cp);cp.connect(AC.destination)}catch(e){return}}if(AC.state==='suspended')AC.resume();const st=AC.currentTime+t;
@@ -665,6 +719,7 @@ async function load(){
  BDG={};if(AUTH&&!bg.error)(bg.data||[]).forEach(x=>(BDG[x.user_id]=BDG[x.user_id]||[]).push(x));
  ST={};if(AUTH&&!st.error)(st.data||[]).forEach(x=>ST[x.user_id]=x);
  if(P)P.email=AUTH.email;
+ await bdgLoad();
 }
 async function token(force){const s=await sb.auth.getSession();let ss=s.data.session;if(!ss)throw new Error('Sesi tidak ditemukan. Silakan masuk kembali.');if(force||(ss.expires_at&&ss.expires_at*1e3<Date.now()+6e4)){const r=await sb.auth.refreshSession();if(r.error||!r.data.session)throw new Error('Sesi berakhir. Silakan masuk kembali.');ss=r.data.session}return ss.access_token}
 async function gw(action,body){const send=t=>fetch(SB_URL+'/functions/v1/lah-gateway',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+t},body:JSON.stringify({action,...body})});let r=await send(await token());if(r.status===401)r=await send(await token(true));const d=await r.json();if(!r.ok)throw new Error(d.error||'Permintaan gagal.');return d}
@@ -792,7 +847,7 @@ F.board=()=>{if(!P)return $('v').innerHTML=needLogin();
  $('v').innerHTML=bTabs()+(BRL?'<p class="ldg c sm">Loading...</p>':'')+lbHTML(a,'poin','Belum ada data.')+(BRD&&BRD.err?`<div class="note" style="margin-top:12px">Skor Anime Rush belum bisa dimuat, jadi belum dihitung. ${E(BRD.err)}</div>`:'')+bInfo()};
 
 /* ---------- Kartu & Profil ---------- */
-const cardHTML=(m,bg,force)=>{const t=m.tier||0,b=BG(bg||m.bg,m,force),plain=!t&&!m.mitra&&!SPR(m);return`<div class="mcard${plain?' plain':''} bg-${b}${t?' ct'+t:''}"><span class="cbg"></span><span class="cfx"></span><div class="mt"><span>LAH</span><span class="tg r">${SPR(m)||(!t&&!m.mitra)?RCH(m,9):''}${TBM(m)}</span></div><div class="mm">${av(m)}<div><span class="sm" style="opacity:.75">${m.mitra?'OFFICIAL PARTNER':'OFFICIAL MEMBER'}</span><b>${NM(m)}</b><span class="sm">@${E(m.user)}</span></div></div><div class="mb"><div><span style="opacity:.7">MEMBER ID</span><br><b>${E(m.id||'LAH-MEMBER')}</b></div><span class="chip">${E(STX[m.status]||'')}</span></div></div>`};
+const cardHTML=(m,bg,force)=>{const t=m.tier||0,b=BG(bg||m.bg,m,force),plain=!t&&!m.mitra&&!SPR(m);return`<div class="mcard${plain?' plain':''} bg-${b}${t?' ct'+t:''}"><span class="cbg"></span><span class="cfx"></span><div class="mt"><span>LAH</span><span class="tg r">${SPR(m)||(!t&&!m.mitra)?RCH(m,9):''}${TBM(m)}</span></div><div class="mm">${av(m)}<div><span class="sm" style="opacity:.75">${m.mitra?'OFFICIAL PARTNER':'OFFICIAL MEMBER'}</span><b>${NM(m)}</b><span class="sm">@${E(m.user)}</span></div></div>${cbdg(m)}<div class="mb"><div><span style="opacity:.7">MEMBER ID</span><br><b>${E(m.id||'LAH-MEMBER')}</b></div><span class="chip">${E(STX[m.status]||'')}</span></div></div>`};
 const STAT_MAX=500,STAT_LV=2,HP_BASE=100,HP_LV=50,STK=[['strength','Strength','str'],['defense','Defense','def'],['agility','Agility','agi'],['luck','Luck','luk']],STZ=()=>({str:0,def:0,agi:0,luk:0});
 let STD=STZ(),STFX=null;
 const hpMax=m=>HP_BASE+HP_LV*(lvl(m.xp).lv-1);
@@ -808,7 +863,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.datase
 F.card=()=>{const m=ARG?ACC[ARG]:P;if(!m)return $('v').innerHTML=needLogin();const l=lvl(m.xp),t=TR(m.tier),own=!!P&&(!ARG||ARG===P.user);
  $('v').innerHTML=cardHTML(m)+`
  <div class="stats card" style="margin-top:14px;grid-template-columns:repeat(3,1fr)"><div><b>${l.lv}</b><span>Level</span></div><div style="display:grid;justify-items:center;gap:2px">${RB(rank(l.lv),1)}<span>Rank</span></div><div><b>${fmt(m.pts)}</b><span>LH Coin</span></div></div>
- <div class="card"><div class="mu sm">${t.icon} ${E(t.name)} · Boost EXP +${+t.boost||0}% · ${fmt(m.xp)} XP</div><div class="bar"><i style="width:${l.max?100:l.into/l.need*100}%"></i></div><div class="mu sm">Anime favorit: <b>${E(m.fav||'Belum diisi')}</b></div>${m.bio?`<p style="margin-top:8px">${E(m.bio)}</p>`:''}</div>${statCard(m,own)}${kMini(m)}${rushBdg(m)}${mitraInfo(m)}${own?`<div class="acts" style="margin:0"><button class="btn s" style="flex:1" data-go="profile">Edit profil</button><button class="btn" style="flex:1" data-go="shop">${ic('bag',16)} Shop</button></div>`:'<button class="btn s w" data-go="members">Kembali ke List Member</button>'}`};
+ <div class="card"><div class="mu sm">${t.icon} ${E(t.name)} · Boost EXP +${+t.boost||0}% · ${fmt(m.xp)} XP</div><div class="bar"><i style="width:${l.max?100:l.into/l.need*100}%"></i></div><div class="mu sm">Anime favorit: <b>${E(m.fav||'Belum diisi')}</b></div>${m.bio?`<p style="margin-top:8px">${E(m.bio)}</p>`:''}</div>${statCard(m,own)}${kMini(m)}${rushBdg(m)}${bdgCard(m,own)}${mitraInfo(m)}${own?`<div class="acts" style="margin:0"><button class="btn s" style="flex:1" data-go="profile">Edit profil</button><button class="btn" style="flex:1" data-go="shop">${ic('bag',16)} Shop</button></div>`:'<button class="btn s w" data-go="members">Kembali ke List Member</button>'}`};
 F.profile=()=>{if(!P)return $('v').innerHTML=needLogin();
  $('v').innerHTML=`<div class="card c">${av(P,0,0,'width:90px;height:90px;margin:12px auto 16px;font-size:32px')}<label class="btn s sm" style="display:inline-flex;margin:0;cursor:pointer">Ganti foto<input type="file" id="ph" accept="image/*" hidden></label><p class="mu sm" style="margin-top:10px">${P.tier>=3?'Myth Member: kamu bisa upload GIF animasi (otomatis dikecilkan).':'Foto GIF animasi khusus Myth Member.'}</p></div>
  <div class="card"><label style="margin-top:0">Email</label><input value="${E(P.email)}" readonly><label>Nama panggilan</label><input id="en" maxlength="30" value="${E(P.nama)}"><label>Nomor WhatsApp</label><input id="ew" type="tel" value="${E(P.wa)}"><p class="mu sm" style="margin-top:6px">${WAH}</p><label>Jenis kelamin</label><select id="eg"><option value="">Belum diisi</option>${['Laki-laki','Perempuan'].map(x=>`<option${P.gender===x?' selected':''}>${x}</option>`).join('')}</select><label>Anime favorit</label><input id="ef" value="${E(P.fav)}"><label>Bio</label><textarea id="eb" rows="3">${E(P.bio)}</textarea><div class="err" id="ee"></div><button class="btn w" data-act="saveprof">Simpan perubahan</button></div>
@@ -894,7 +949,7 @@ const cartIc=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"
    - Beri flag boost:true di objek game agar kartu menampilkan label "Boost EXP aktif", dan tampilkan bonusnya di hasil game. */
 const GAMES=[
  {id:'quiz',n:'Anime Rush',t:'Kuis 60 detik · Peringkat',go:'quiz',shop:'role',boost:true,d:'Jawab soal anime secepat mungkin dalam 60 detik dengan 3 nyawa. Bangun combo, kumpulkan LH Coin dan EXP, lalu rebut puncak peringkat mingguan untuk hadiah Platinum dan lencana.',h:['Tekan Mulai Rush (maks 3x per hari).','Jawab cepat: combo dan kecepatan menambah skor.','Jawaban salah mengurangi nyawa dan memutus combo.','Top 3 mingguan klaim Platinum, LH Coin, EXP, dan lencana.','Role premium di Shop menambah Boost EXP.']},
- {id:'shooter',n:'Horizon Shooter',t:'Duel antar member',go:'shooter',shop:'equip',boost:true,d:'Duel tembak-menembak melawan member lain. Kena merampas 3-5% LH Coin dan 2-3% EXP target. Menembak lawan yang jauh lebih lemah memberi hadiah lebih kecil. Member baru dilindungi 3 hari.',h:['Beli Glock-19 dan peluru 9mm di Shop → Equipment.','Tekan Play untuk mencari lawan lewat matchmaking (berlaku 10 menit), lalu tekan Bidik.','Pilih zona (kepala, badan, kaki) dan tekan Tembak.','Bertahan dengan Perisai, Armor, Potion, dan Anti Pencurian.']}];
+ {id:'shooter',n:'Horizon Shooter',t:'Duel antar member',go:'shooter',shop:'equip',boost:true,d:'Duel tembak-menembak melawan member lain. Kena merampas sebagian LH Coin dan EXP target (rincian ada di Cara main). Menembak lawan yang jauh lebih lemah memberi hadiah lebih kecil. Member baru dilindungi 3 hari.',h:['Beli Glock-19 dan peluru 9mm di Shop → Equipment.','Tekan Play untuk mencari lawan lewat matchmaking (berlaku 10 menit), lalu tekan Bidik.','Pilih zona (kepala, badan, kaki) dan tekan Tembak.','Bertahan dengan Perisai, Armor, Potion, dan Anti Pencurian.']}];
 let GQ='';
 const gList=()=>{const el=$('gg');if(!el)return;const q=GQ.trim().toLowerCase(),a=GAMES.filter(g=>!q||(g.n+' '+g.t).toLowerCase().includes(q));el.innerHTML=a.length?a.map(g=>`<button class="gc" data-act="game" data-a="${g.id}"><span class="gca">${gArt[g.id]||''}</span><span class="gcb"><b>${E(g.n)}</b><span class="mu sm">${E(g.t)}</span></span></button>`).join(''):'<p class="mu gem">Game tidak ditemukan.</p>'};
 F.games=()=>{if(!P)return $('v').innerHTML=needLogin();if(P.status!=='active')return $('v').innerHTML=needActive();
@@ -990,7 +1045,7 @@ const kWarn=(s,c)=>{const tm=Object.values(ACC).find(x=>x.uid===s.uid);if(!tm||!
  if(f.crime)return`<div class="kw ${tt}"><b>Target ${tn} · ${tt==='g'?'warga baik':'netral'}</b><br>Menembak (kena atau meleset) itu kriminal: karma ${me.k} → <b>${f.a}</b> (${KN[kTier(f.a)].toUpperCase()}). Jika tewas: <b>${f.b}</b> (${KN[kTier(f.b)].toUpperCase()}).</div>`;
  return`<div class="kw r"><b>Target MERAH · buronan</b><br>${f.bounty?'Tanpa penalti. Kena +2 karma, tewas +6.':'Tanpa penalti. Kamu juga Merah, jadi tidak ada hadiah karma.'}</div>`};
 const bqOf=iv=>{const lim=+iv.bullet_limit||({g:1,y:3,r:5})[kOf(P).t];return{lim,cnt:+iv.bought_count||(iv.bought_today?1:0)}};
-const LOOT={w:[.03,3e4,.02,2e4],k:[.05,1e5,.03,6e4]};
+const LOOT={get w(){return[rg('shooter','wound_coin_pct')/100,rg('shooter','wound_coin_cap'),rg('shooter','wound_xp_pct')/100,rg('shooter','wound_xp_cap')]},get k(){return[rg('shooter','kill_coin_pct')/100,rg('shooter','kill_coin_cap'),rg('shooter','kill_xp_pct')/100,rg('shooter','kill_xp_cap')]}};
 /* ===== BALANCE v2 ===== */
 const BAL_GAP=.20,NEWB_MS=3*864e5,L1000_KILL_CAP=10;
 const gapOf=(a,b)=>{const x=Math.max(a,b);return x>0?(x-Math.min(a,b))/x:0};
@@ -1004,7 +1059,7 @@ const lootOf=(m,k)=>{const f=rewMult(m),a=LOOT[k?'k':'w'];return{c:Math.min(a[1]
 const lootBox=s=>{const tm=Object.values(ACC).find(x=>x.uid===s.uid);if(!tm)return'';const w=lootOf(tm,0),k=lootOf(tm,1);return`<div class="kw y"><b>Taruhan besar</b><br>Kena (maks, sebanding damage): +${fmt(w.c)} <i class="cg"></i> · +${fmt(w.x)} EXP<br>Tewas: +${fmt(k.c)} <i class="cg"></i> · +${fmt(k.x)} EXP<br><span class="mu">${rewPct(tm)===100?'Hadiah penuh: lawan sepadan.':rewPct(tm)>0?'Hadiah '+rewPct(tm)+'% karena kamu jauh lebih kuat.':'Hadiah 0: kamu terlalu jauh lebih kuat.'}</span></div>`};
 const kMini=m=>{const o=kOf(m);return`<div class="card kcard ${o.t}"><div class="tuh" style="margin-bottom:0"><h3 style="margin:0">Karma</h3>${kBadge(o.t)}</div>${kBar(o.k)}<div class="mu sm">${o.k} / 100 · ${o.crimes} kejahatan tercatat</div></div>`};
 const karmaCard=()=>{const o=kOf(P),dg=o.k<70?Math.ceil((70-o.k)/3):0,msg={g:'Warga baik. Menembak warga Hijau langsung menjatuhkanmu ke Kuning.',y:'Netral. Terus menembak warga Hijau atau Kuning akan menjatuhkanmu ke Merah.',r:'Buronan! Siapa pun boleh menembakmu tanpa penalti karma.'}[o.t];
- return`<div class="card kcard ${o.t}"><div class="tuh" style="margin-bottom:0"><h3 style="margin:0">Karma</h3>${kBadge(o.t)}</div>${kBar(o.k)}<div style="display:flex;justify-content:space-between;gap:8px" class="sm"><span class="kt ${o.t}">${msg}</span><b style="flex:none">${o.k}/100</b></div><p class="sm" style="margin:10px 0 0"><b>Siaga:</b> kamu bisa kehilangan ${fmt(lootOf(P,0).c)} <i class="cg"></i> + ${fmt(lootOf(P,0).x)} EXP jika tertembak, dan ${fmt(lootOf(P,1).c)} <i class="cg"></i> + ${fmt(lootOf(P,1).x)} EXP jika tewas. Pelatuk yang sama bisa menjadikanmu kaya atau korban.</p>${o.k<80?`<p class="mu sm" style="margin:8px 0 0">Pulih +3 per hari tanpa kejahatan${dg?` · Hijau lagi sekitar ${dg} hari`:''}.</p>`:''}<details><summary>Aturan karma</summary><ol><li>Hijau 70+, Kuning 30–69, Merah di bawah 30. Awal bermain: 100.</li><li>Menembak warga Hijau (kena atau meleset): langsung jadi Kuning (−15, maksimal 55). Tewas: −15 lagi.</li><li>Menembak warga Kuning: −8. Tewas: −8 lagi.</li><li>Menembak buronan Merah: tanpa penalti. Kena +2, tewas +6 (hanya jika kamu belum Merah).</li><li>Balas dendam pada yang menembakmu lebih dulu (dalam 24 jam terakhir) bukan kejahatan dan peluang kenamu +15%.</li><li>Jatah beli peluru per hari: Hijau 1, Kuning 3, Merah 5. Moral turun, persenjataan naik.</li><li>High risk, high reward: kena merampas 10% coin + 4% EXP target (maks 250rb coin, 50rb EXP). Tewas merampas 35% coin + 20% EXP (maks 1jt coin, 300rb EXP).</li><li>Karma di bawah 80 pulih +3 per hari penuh sampai 80.</li></ol></details></div>`};
+ return`<div class="card kcard ${o.t}"><div class="tuh" style="margin-bottom:0"><h3 style="margin:0">Karma</h3>${kBadge(o.t)}</div>${kBar(o.k)}<div style="display:flex;justify-content:space-between;gap:8px" class="sm"><span class="kt ${o.t}">${msg}</span><b style="flex:none">${o.k}/100</b></div><p class="sm" style="margin:10px 0 0"><b>Siaga:</b> kamu bisa kehilangan ${fmt(lootOf(P,0).c)} <i class="cg"></i> + ${fmt(lootOf(P,0).x)} EXP jika tertembak, dan ${fmt(lootOf(P,1).c)} <i class="cg"></i> + ${fmt(lootOf(P,1).x)} EXP jika tewas. Pelatuk yang sama bisa menjadikanmu kaya atau korban.</p>${o.k<80?`<p class="mu sm" style="margin:8px 0 0">Pulih +3 per hari tanpa kejahatan${dg?` · Hijau lagi sekitar ${dg} hari`:''}.</p>`:''}<details><summary>Aturan karma</summary><ol><li>Hijau 70+, Kuning 30–69, Merah di bawah 30. Awal bermain: 100.</li><li>Menembak warga Hijau (kena atau meleset): langsung jadi Kuning (−15, maksimal 55). Tewas: −15 lagi.</li><li>Menembak warga Kuning: −8. Tewas: −8 lagi.</li><li>Menembak buronan Merah: tanpa penalti. Kena +2, tewas +6 (hanya jika kamu belum Merah).</li><li>Balas dendam pada yang menembakmu lebih dulu (dalam 24 jam terakhir) bukan kejahatan dan peluang kenamu +15%.</li><li>Jatah beli peluru per hari: Hijau 1, Kuning 3, Merah 5. Moral turun, persenjataan naik.</li><li>High risk, high reward: kena merampas ${pcT(LOOT.w[0]*100)}% coin + ${pcT(LOOT.w[2]*100)}% EXP target (maks ${fkk(LOOT.w[1])} coin, ${fkk(LOOT.w[3])} EXP). Tewas merampas ${pcT(LOOT.k[0]*100)}% coin + ${pcT(LOOT.k[2]*100)}% EXP (maks ${fkk(LOOT.k[1])} coin, ${fkk(LOOT.k[3])} EXP).</li><li>Karma di bawah 80 pulih +3 per hari penuh sampai 80.</li></ol></details></div>`};
 const karmaLog=()=>{if(!KLG||!KLG.length)return'';const U={};Object.values(ACC).forEach(m=>U[m.uid]=m);return`<div class="card"><h3 style="margin:0 0 6px">Catatan karma</h3>${KLG.map(x=>{const t=U[x.target_id];return`<div class="hsl"><span>${E(KRS[x.reason]||x.reason)}${t?' · '+E(t.nama||t.user):''}</span><span><b class="kt ${x.delta<0?'r':'g'}">${x.delta>0?'+':''}${x.delta}</b> <span class="mu">${hsAgo(x.created_at)}</span></span></div>`}).join('')}</div>`};
 let SHF=null,SHL=false,SHR=null,SHQ='',SHAIM=null;
 const SHZ={head:'kepala',body:'badan',leg:'kaki'};
@@ -1160,7 +1215,7 @@ const btyClose=()=>{const e=$('bty');if(e)e.remove();BTM='main'};
 const btyRules=()=>`<details class="card" style="padding:12px 16px"><summary style="cursor:pointer;font-weight:800;font-size:13px;color:var(--a)">Aturan Bounty Hunter</summary><ol class="sm" style="margin:10px 0 0;padding-left:18px;display:grid;gap:5px">
 <li><b>Siapa jadi buronan:</b> dipilih acak dari pemain berkarma Merah (di bawah 30), akun aktif, bukan Owner, dan usia akun minimal 3 hari.</li>
 <li><b>Durasi:</b> 6 jam per buronan. Hanya ada satu buronan aktif. Setelah diklaim ada jeda 1 jam, dan orang yang sama tidak dipilih lagi dalam 24 jam.</li>
-<li><b>Hadiah:</b> 150.000 sampai 500.000 LH Coin dan 1 juta sampai 5 juta EXP. Makin rendah karma (0 = tertinggi) dan makin tinggi level, makin besar hadiahnya. Karma menentukan 55%, level 45% (level 400 ke atas sudah maksimal).</li>
+<li><b>Hadiah:</b> ${fmt(rg('bounty','coin_min'))} sampai ${fmt(rg('bounty','coin_max'))} LH Coin dan ${fmt(rg('bounty','xp_min'))} sampai ${fmt(rg('bounty','xp_max'))} EXP. Makin rendah karma (0 = tertinggi) dan makin tinggi level, makin besar hadiahnya. Karma menentukan 55%, level 45% (level 400 ke atas sudah maksimal).</li>
 <li><b>Syarat hunter:</b> punya Sertifikat Bounty Hunter (${fmt(BTY&&+BTY.price||100)} ${CN(eC('cert'))}, sekali beli untuk selamanya), Glock-19, peluru, dan dalam kondisi hidup.</li>
 <li><b>Cara dapat hadiah:</b> kamu sendiri yang menewaskan buronan. Hadiah cair otomatis dan bertambah di atas rampasan kill biasa. Melukai saja tidak dibayar.</li>
 <li>Menembak pemain Merah tidak kena penalti karma. Jika karma buronan pulih ke 30 atau lebih, bounty dibatalkan.</li>
@@ -1224,7 +1279,7 @@ const mmTile=()=>{if(!MMS)return'<div class="card gt mu sm c">Loading...</div>';
 const mmOpen=html=>{const ex=$('mm');if(ex){const b=ex.querySelector('.mdb');if(b){b.innerHTML=html;return}}mmClose();const m=document.createElement('div');m.className='md';m.id='mm';m.innerHTML=`<div class="mdb in">${html}</div>`;m.onclick=e=>{if(e.target===m)mmClose()};document.body.appendChild(m)};
 const mmClose=()=>{const e=$('mm');if(e)e.remove()};
 const shHelp=()=>{
- const pc=x=>Math.round(x*100),fk=n=>n>=1e6?(n/1e6)+'jt':n>=1e3?(n/1e3)+'rb':''+n;let prev=0;
+ const pc=x=>Math.round(x*1000)/10,fk=fkk;let prev=0;
  const rows=REW_TIERS.map(([g,m])=>{const r=(prev?pc(prev)+1:0)+'–'+pc(g)+'%';prev=g;return[r,pc(m)]});rows.push(['>'+pc(prev)+'%',0]);
  const W=LOOT.w,K=LOOT.k,nb=newbLeft(P);
  mmOpen(`<div class="card hlp"><span class="sm mu">PANDUAN</span><h2>Cara main &amp; hadiah</h2>
@@ -1241,10 +1296,10 @@ const shHelp=()=>{
  <div class="rw3"><span class="mu">Selisih</span><span></span><span class="mu">Hadiah</span>${rows.map(r=>`<span>${r[0]}</span><div class="gb"><i style="width:${r[1]}%"></i></div><span>${r[1]}%</span>`).join('')}</div>
  <h4>PERLINDUNGAN &amp; BATAS</h4>
  <div class="hs"><b>🛡</b><span><b>Member baru</b> kebal 3 hari. Perlindungan hilang saat kamu mulai menembak.${nb>0?' Milikmu tersisa '+newbTxt(nb)+'.':''}</span></div>
- <div class="hs"><b>🎯</b><span>Satu target hanya memberi hadiah <b>3 kali per 24 jam</b> dari penembak yang sama.</span></div>
+ <div class="hs"><b>🎯</b><span>Satu target hanya memberi hadiah <b>${rg('shooter','same_target_limit')} kali per 24 jam</b> dari penembak yang sama.</span></div>
  <div class="hs"><b>⏱</b><span>Korban yang kena 5 kali dalam 1 jam otomatis kebal 30 menit.</span></div>
  <h4>BOUNTY HUNTER</h4>
- <p class="sm mu" style="margin:0 0 12px">Hadiah buronan 150rb–500rb LH Coin dan 1jt–5jt EXP, <b>penuh</b> untuk siapa pun yang menewaskannya, berapa pun levelnya.</p>
+ <p class="sm mu" style="margin:0 0 12px">Hadiah buronan ${fkk(rg('bounty','coin_min'))}–${fkk(rg('bounty','coin_max'))} LH Coin dan ${fkk(rg('bounty','xp_min'))}–${fkk(rg('bounty','xp_max'))} EXP, <b>penuh</b> untuk siapa pun yang menewaskannya, berapa pun levelnya.</p>
  <button class="btn w" data-act="mmclose">Mengerti</button></div>`)};
 const mmSearching=()=>mmOpen(`<div class="card c"><span class="sm mu">MATCHMAKING</span><h2 style="margin:8px 0 14px">Mencari lawan...</h2><div class="bl-load" style="width:180px"><i></i></div><p class="mu sm" style="margin:14px 0 0">Mencocokkan kekuatan dengan member lain</p></div>`);
 
@@ -1324,7 +1379,7 @@ F.redeem=async()=>{if(!P)return $('v').innerHTML=needLogin();
  try{const q=await sb.from('redeem_claims').select('code,reward_xp,reward_coin,claimed_at').eq('user_id',AUTH.id).order('claimed_at',{ascending:false}).limit(10);if(!q.error&&q.data&&q.data.length&&$('rh'))$('rh').innerHTML=`<h2 style="margin-top:6px">Riwayat klaim</h2>`+q.data.map(c=>`<div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${E(c.code)}</b><div class="mu sm">${dt(c.claimed_at)}</div></div><div>${rwd(+c.reward_xp,+c.reward_coin)}</div></div>`).join('')}catch(e){}};
 
 /* ---------- Admin Mode (owner): hub menu + halaman terpisah ---------- */
-const AMENU=[['k','star','Kas Owner','Saldo, pemasukan, dan riwayat pembayaran'],['m','users','Member','Setujui, role, koin, level, hapus akun'],['o','sliders','SetRole','Atur role: Member, Super, Mitra, Elite, Myth'],['a','shield','Tim Admin','Susunan Owner, Co-Owner, Admin'],['t','link','Partner','Grup/clan aliansi: foto, nama, link, deskripsi'],['x','star','Kode Redeem','Generate kode hadiah EXP / LH Coin'],['l','cup','Level & Rank','Kurva XP dan syarat naik rank'],['p','bag','Shop','Harga & mata uang semua item Shop'],['b','game','Bank Soal Rush','Tulis soal Rush secara manual'],['r','ok','Aturan','Aturan grup'],['n','bell','Pengumuman','Info untuk member'],['g','lock','Pendaftaran','Buka atau tutup pendaftaran akun baru'],['s','fire','Sistem','Pendaftaran, WhatsApp, JSON, identitas'],['z','shield','Otoritas','Atur apa saja yang boleh dilakukan Co-Owner dan Admin']];
+const AMENU=[['k','star','Kas Owner','Saldo, pemasukan, dan riwayat pembayaran'],['m','users','Member','Setujui, role, koin, level, hapus akun'],['o','sliders','SetRole','Atur role: Member, Super, Mitra, Elite, Myth'],['a','shield','Tim Admin','Susunan Owner, Co-Owner, Admin'],['t','link','Partner','Grup/clan aliansi: foto, nama, link, deskripsi'],['x','star','Kode Redeem','Generate kode hadiah EXP / LH Coin'],['l','cup','Level & Rank','Kurva XP dan syarat naik rank'],['p','bag','Shop','Harga & mata uang semua item Shop'],['w','game','Hadiah Game','Atur hadiah Horizon Shooter, Bounty, Anime Rush + audit'],['b','game','Bank Soal Rush','Tulis soal Rush secara manual'],['r','ok','Aturan','Aturan grup'],['n','bell','Pengumuman','Info untuk member'],['g','lock','Pendaftaran','Buka atau tutup pendaftaran akun baru'],['s','fire','Sistem','Pendaftaran, WhatsApp, JSON, identitas'],['z','shield','Otoritas','Atur apa saja yang boleh dilakukan Co-Owner dan Admin']];
 const stChip=m=>`<span class="chip" style="flex:none;color:${m.status==='active'?'var(--ok)':m.status==='pending'?'#d99a14':'#ef4444'}">${E(STX[m.status]||'')}</span>`;
 const amList=()=>{const e=$('aml');if(!e)return;const q=AQ.toLowerCase(),o={pending:0,active:1,kicked:2,banned:3};
  const a=Object.values(ACC).filter(m=>((m.nama||'')+' '+m.user).toLowerCase().includes(q)).sort((x,y)=>(o[x.status]??9)-(o[y.status]??9)||(RK[y.role]||0)-(RK[x.role]||0)||y.xp-x.xp);
@@ -1372,6 +1427,29 @@ F.admin=async()=>{if(!canAdm())return go('home');const ks=Object.values(ACC),n=s
  +cd('Equipment · Utility','Armor Putih: ini harga penuh, harga asli menyesuaikan sisa armor pemain.',UTI.map(it=>rw(E(it.n),'eu_'+it.id,eU(it.id),'ec_'+it.id,eC(it.id))).join(''))
  +cd('Game','Slot Matchmaking dan Sertifikat Bounty Hunter.',rw('Slot matchmaking (+1)','ep_slot',eN('slot_price'),'ec_slot',eC('slot'))+rw('Sertifikat Bounty Hunter','ep_cert',eN('cert_price'),'ec_cert',eC('cert')))
  +`<div class="acts">${AB('shopsave','','Simpan semua','')}${AB('shoprst','','Default semua')}</div>`}
+ else if(AT==='w'){
+  const fld=(l,id,g,k,mx,st)=>`<div style="flex:1;min-width:0"><label style="margin-top:0">${l}</label><input id="${id}" type="number" min="0" ${mx!=null?'max="'+mx+'" ':''}step="${st||1}" inputmode="decimal" value="${rg(g,k)}"></div>`,
+   row=(...f)=>`<div class="acts" style="flex-wrap:nowrap;margin:0 0 8px;align-items:flex-end">${f.join('')}</div>`,
+   cd=(t,d,x)=>`<div class="card"><h3>${t}</h3><p class="mu sm">${d}</p>${x}</div>`,mt=(CFG.settings.rewards||{})._meta;
+  let au=null;try{const q=await sb.rpc('lah_owner_reward_audit');if(!q.error)au=q.data}catch(e){}
+  const ar=(n,o)=>o?`<tr><td>${n}</td><td>${fmt(o.h1.hit??o.h1.n)}</td><td>${fmt(o.h1.coin)}</td><td>${fmt(o.h1.xp)}</td><td>${fmt(o.h7.hit??o.h7.n)}</td><td>${fmt(o.h7.coin)}</td><td>${fmt(o.h7.xp)}</td></tr>`:'';
+  h=AHD('Hadiah Game','at')+msg+`<div class="note"><b>Atur hadiah game langsung dari sini.</b><span class="mu sm">Perubahan langsung dipakai server setelah tekan Simpan, tanpa edit kode. Persen boleh desimal (contoh 2.5). Hadiah tiap tembakan tetap dikali selisih kekuatan dan damage.</span>${mt&&mt.at?`<span class="mu sm">Terakhir diubah ${dt(mt.at)}${mt.by?' oleh @'+E(mt.by):''}.</span>`:''}</div>`
+  +cd('Horizon Shooter · Rampasan','Persen diambil dari saldo target, dipotong sampai batas maksimal. Hadiah tewas sebaiknya lebih besar dari hadiah kena.',
+    row(fld('Kena · Coin %','rw_wcp','shooter','wound_coin_pct',100,'0.1'),fld('Kena · maks Coin','rw_wcc','shooter','wound_coin_cap'))
+    +row(fld('Kena · EXP %','rw_wxp','shooter','wound_xp_pct',100,'0.1'),fld('Kena · maks EXP','rw_wxc','shooter','wound_xp_cap'))
+    +row(fld('Tewas · Coin %','rw_kcp','shooter','kill_coin_pct',100,'0.1'),fld('Tewas · maks Coin','rw_kcc','shooter','kill_coin_cap'))
+    +row(fld('Tewas · EXP %','rw_kxp','shooter','kill_xp_pct',100,'0.1'),fld('Tewas · maks EXP','rw_kxc','shooter','kill_xp_cap'))
+    +row(fld('Hadiah per target / 24 jam (kali)','rw_same','shooter','same_target_limit',100)))
+  +cd('Bounty Hunter','Hadiah tiap buronan naik dari minimum ke maksimum sesuai karma rendah dan level tinggi. Berlaku untuk bounty baru.',
+    row(fld('Coin minimum','rw_bcn','bounty','coin_min'),fld('Coin maksimum','rw_bcx','bounty','coin_max'))
+    +row(fld('EXP minimum','rw_bxn','bounty','xp_min'),fld('EXP maksimum','rw_bxx','bounty','xp_max')))
+  +cd('Anime Rush · Hadiah sesi','Hadiah tiap selesai main (sebelum boost role).',
+    row(fld('Maks EXP per sesi','rw_rxc','rush','xp_cap'),fld('Coin per jawaban benar','rw_rcp','rush','coin_per_correct'))
+    +row(fld('Maks Coin per sesi','rw_rcc','rush','coin_cap')))
+  +cd('Anime Rush · Juara mingguan','Hadiah Top 3 peringkat mingguan (Platinum · LH Coin · EXP).',
+    [1,2,3].map(n=>`<label>Juara ${n}</label>`+row(fld('Platinum','rw_w'+n+'p','rush','w'+n+'_plat'),fld('LH Coin','rw_w'+n+'c','rush','w'+n+'_coin'),fld('EXP','rw_w'+n+'x','rush','w'+n+'_xp'))).join(''))
+  +`<div class="acts">${AB('rwsave','','Simpan hadiah','')}${AB('rwrst','','Default semua')}</div>`
+  +(au?`<div class="card"><h3>Audit hadiah dibayar</h3><p class="mu sm">Total yang benar-benar keluar dari server. Kolom: jumlah · Coin · EXP, untuk 24 jam dan 7 hari terakhir. Hadiah juara mingguan belum termasuk.</p><div style="overflow-x:auto"><table class="sm" style="width:100%;border-collapse:collapse;text-align:right;white-space:nowrap"><tr class="mu"><th style="text-align:left">Sumber</th><th>24j #</th><th>Coin</th><th>EXP</th><th>7h #</th><th>Coin</th><th>EXP</th></tr>${ar('Shooter (kena/tewas)',au.shooter)}${ar('Bounty (diklaim)',au.bounty)}${ar('Rush (sesi)',au.rush)}</table></div></div>`:`<div class="note"><span class="mu sm">Audit belum tampil. Pastikan kamu login sebagai Owner.</span></div>`)}
  else if(AT==='x'){
   const rc=await sb.from('redeem_codes').select('*').order('created_at',{ascending:false}).limit(100);
   h=AHD('Kode Redeem','at')+msg;
@@ -1384,7 +1462,7 @@ F.admin=async()=>{if(!canAdm())return go('home');const ks=Object.values(ACC),n=s
  else if(AT==='b'){const sq=await sb.rpc('lah_rush_state'),pool=sq.error?null:(+sq.data.pool||0),an=await sb.rpc('lah_rush_anime_list'),AL=an.error?[]:(an.data||[]),ed=AL.find(a=>a.id===AN_ED)||null,aOpt=sel=>AL.length?AL.map(a=>`<option value="${E(a.id)}"${a.id===sel?' selected':''}>${E(a.name)}</option>`).join(''):'<option value="">(belum ada anime)</option>';
   const anC=`<div class="card"><h3>Anime untuk Rush</h3><p class="mu sm">Pemain memilih anime dulu, lalu soal hanya diambil dari anime itu. Foto otomatis dipotong jadi 9:16 (potret). Anime baru bisa dimainkan setelah punya minimal 15 soal.</p>${an.error?`<div class="note">${E(rErr(an.error))}</div>`:(AL.map(a=>`<div class="anadm"><span class="anp">${anCv(a)}</span><div><b>${E(a.name)}</b><span class="mu sm" style="display:block">${fmt(a.pool)} soal${+a.pool<15?' · belum bisa dimainkan':''}</span></div>${AB('anedit',a.id,'Edit')}${AB('andel',a.id,'Hapus','dg')}</div>`).join('')||'<p class="mu sm">Belum ada anime.</p>')}<h3 style="margin-top:14px">${ed?'Edit anime':'Tambah anime'}</h3><label>Nama anime</label><input id="an_n" maxlength="60" placeholder="Tensura" value="${E(ed?ed.name:'')}"><label>Foto anime (9:16)${ed?' · kosongkan jika tidak diganti':''}</label><input id="an_f" type="file" accept="image/*"><div class="anpv" id="an_pv">${ed&&ed.cover?`<span class="anp">${anCv(ed)}</span>`:''}</div><div class="acts"><button class="btn" data-act="adm" data-a="ansave" data-b="">${ed?'Simpan perubahan':'Tambah anime'}</button>${ed?AB('ancancel','','Batal'):''}</div></div>`;
   h=AHD('Bank Soal Rush','at')+msg+(sq.error?`<div class="note"><b>Fitur belum aktif.</b><span class="mu sm">Jalankan lah_quiz_v2.sql di Supabase SQL Editor satu kali, lalu muat ulang.</span></div>`:'')+anC+`<div class="card"><h3>Tambah soal Rush</h3><p class="mu sm">Soal Rush ditulis manual oleh tim. Soal yang sama persis dilewati otomatis. Tiap soal harus punya 4 opsi.</p><div class="stats" style="grid-template-columns:1fr;margin:8px 0"><div><b>${pool==null?'–':fmt(pool)}</b><span>Soal di bank</span></div></div><label>Anime</label><select id="qb_a">${aOpt(AN_LAST)}</select><label>Kategori (opsional)</label><input id="qb_c" maxlength="30" placeholder="Shounen"><label>Pertanyaan</label><textarea id="qb_q" rows="2" maxlength="300"></textarea><label>Opsi jawaban (4 baris, satu opsi per baris)</label><textarea id="qb_o" rows="4"></textarea><label>Nomor jawaban benar (1-4)</label><input id="qb_n" type="number" min="1" max="4" inputmode="numeric"><div class="acts"><button class="btn" data-act="adm" data-a="qbadd" data-b="">Simpan soal</button><button class="btn dg" data-act="qbclear">Kosongkan bank</button></div></div><div class="card"><h3>Impor dari Kuis Klasik lama</h3><p class="mu sm">Memindahkan soal yang dulu kamu buat di Kuis Klasik ke bank Rush sekali jalan. Aman diulang, soal yang sudah masuk tidak digandakan.</p><label>Masukkan ke anime</label><select id="qb_ia">${aOpt(AN_LAST)}</select><div class="mu sm" id="qbp" style="margin:10px 0"></div><div class="acts"><button class="btn" data-act="qbklas">Impor soal Kuis Klasik</button></div></div>`}
- else if(AT==='k'){const q=await sb.from('owner_income').select('kind,currency,amount,from_user,note,created_at').order('created_at',{ascending:false}).limit(1000),rows=q.data||[],byU={};Object.values(ACC).forEach(m=>byU[m.uid]=m);const KL={shop:'Beli role',transfer_fee:'Biaya transfer',bullet:'Peluru 9mm',util:'Potion & armor',slot:'Slot match',topup:'Top Up Platinum',pistol:'Glock-19',bounty_cert:'Sertifikat Bounty'},tot={},cu=r=>r.currency==='platinum'?'Platinum':'LH Coin';rows.forEach(r=>{const k=r.kind+'|'+(r.currency||'lah');tot[k]=(tot[k]||0)+(+r.amount)});
+ else if(AT==='k'){const q=await sb.from('owner_income').select('kind,currency,amount,from_user,note,created_at').order('created_at',{ascending:false}).limit(1000),rows=q.data||[],byU={};Object.values(ACC).forEach(m=>byU[m.uid]=m);const KL={shop:'Beli role',transfer_fee:'Biaya transfer',bullet:'Peluru 9mm',util:'Potion & armor',slot:'Slot match',topup:'Top Up Platinum',pistol:'Glock-19',bounty_cert:'Sertifikat Bounty',badge:'Beli badge'},tot={},cu=r=>r.currency==='platinum'?'Platinum':'LH Coin';rows.forEach(r=>{const k=r.kind+'|'+(r.currency||'lah');tot[k]=(tot[k]||0)+(+r.amount)});
   h=AHD('Kas Owner','at')+msg+(q.error?`<div class="note"><b>Riwayat kas belum bisa dimuat.</b><span class="mu sm">${E(q.error.message)}</span></div>`:'')+`<div class="card"><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><b>${fmt(P.pts)}</b><span>LH Coin</span></div><div><b>${fmt(P.plat)}</b><span>Platinum</span></div></div><p class="mu sm" style="margin:10px 0 0">Semua pembayaran member masuk ke saldo Owner: role, peluru, potion, slot match, Top Up, Glock-19, sertifikat bounty, dan biaya transfer. Pembelian oleh Owner sendiri gratis.</p></div>`+(Object.keys(tot).length?`<div class="card"><h3 style="margin-bottom:8px">Pemasukan per jenis</h3>`+Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=k.split('|');return`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0"><span>${E(KL[p[0]]||p[0])}</span><b>${fmt(v)} ${p[1]==='platinum'?'Platinum':'LH Coin'}</b></div>`}).join('')+`</div>`:'<div class="card mu c">Belum ada pemasukan.</div>')+(rows.length?`<h2 style="margin-top:20px">Riwayat terbaru</h2>`+rows.slice(0,30).map(r=>{const m=byU[r.from_user];return`<div class="card" style="padding:12px 16px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${E(KL[r.kind]||r.kind)}</b><span>+${fmt(+r.amount)} ${cu(r)}</span></div><div class="mu sm">${m?'@'+E(m.user):'Akun terhapus'} · ${dt(r.created_at)}</div></div>`}).join(''):'')}
  else if(AT==='g')h=AHD('Pendaftaran','at')+msg+`<div class="card"><h3>Pendaftaran akun</h3><p class="mu sm">Status: ${CFG.lock?'ditutup':'dibuka'}</p><div class="acts">${AB('lock','',CFG.lock?'Buka pendaftaran':'Tutup pendaftaran','')}</div></div>`;
  else if(AT==='z'){const row=(r,pre)=>PERMS.map(x=>`<label class="opt" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="${pre}_${x[0]}" ${authOf(r,x[0])?'checked':''} style="display:block;width:auto;margin-top:3px"><span><b>${x[1]}</b><span class="mu sm" style="display:block">${x[2]}</span></span></label>`).join('');
@@ -1495,6 +1573,16 @@ async shoot(uid){if(!SHAIM||SHAIM.uid!==uid)return;const z=SHAIM.z;const m=Objec
    (CFG.settings.shop=CFG.settings.shop||{}).tiers=tr;CFG.settings.economy=eco;await cfgSave();t='Semua harga Shop disimpan'}
   else if(a==='authsave'){const g=pre=>Object.fromEntries(PERMS.map(x=>[x[0],!!$(pre+'_'+x[0]).checked])),co=g('au_co'),ad=g('au_ad'),bad=PERMS.filter(x=>ad[x[0]]&&!co[x[0]]);if(bad.length)throw new Error('Admin tidak boleh punya izin yang Co-Owner tidak punya: '+bad.map(x=>x[1].replace('&amp;','&')).join(', '));CFG.settings.authority={coowner:co,admin:ad};await cfgSave();t='Otoritas disimpan'}
   else if(a==='authrst'){delete CFG.settings.authority;await cfgSave();t='Otoritas dikembalikan ke default'}
+  else if(a==='rwsave'){if(!P||P.role!=='owner')throw new Error('Hanya Owner.');
+   const n=(id,mx,int)=>{const x=+$(id).value;if(!isFinite(x)||x<0||x>(mx==null?1e12:mx))throw new Error('Isi angka yang valid'+(mx!=null?' (maks '+mx+')':'')+'.');return int?Math.round(x):Math.round(x*100)/100};
+   const sh={wound_coin_pct:n('rw_wcp',100),wound_coin_cap:n('rw_wcc',null,1),wound_xp_pct:n('rw_wxp',100),wound_xp_cap:n('rw_wxc',null,1),kill_coin_pct:n('rw_kcp',100),kill_coin_cap:n('rw_kcc',null,1),kill_xp_pct:n('rw_kxp',100),kill_xp_cap:n('rw_kxc',null,1),same_target_limit:n('rw_same',100,1)};
+   if(sh.kill_coin_pct<sh.wound_coin_pct||sh.kill_xp_pct<sh.wound_xp_pct)throw new Error('Persen hadiah tewas tidak boleh lebih kecil dari hadiah kena.');
+   const bo={coin_min:n('rw_bcn',null,1),coin_max:n('rw_bcx',null,1),xp_min:n('rw_bxn',null,1),xp_max:n('rw_bxx',null,1)};
+   if(bo.coin_max<bo.coin_min||bo.xp_max<bo.xp_min)throw new Error('Nilai maksimum Bounty tidak boleh lebih kecil dari minimum.');
+   const ru={xp_cap:n('rw_rxc',null,1),coin_per_correct:n('rw_rcp',null,1),coin_cap:n('rw_rcc',null,1)};
+   [1,2,3].forEach(i=>{ru['w'+i+'_plat']=n('rw_w'+i+'p',null,1);ru['w'+i+'_coin']=n('rw_w'+i+'c',null,1);ru['w'+i+'_xp']=n('rw_w'+i+'x',null,1)});
+   CFG.settings.rewards={shooter:sh,bounty:bo,rush:ru,_meta:{at:new Date().toISOString(),by:P.user}};await cfgSave();t='Hadiah game disimpan dan langsung berlaku'}
+  else if(a==='rwrst'){if(!P||P.role!=='owner')throw new Error('Hanya Owner.');if(!await askC('Kembalikan semua hadiah game ke default?'))return;delete CFG.settings.rewards;await cfgSave();t='Hadiah game dikembalikan ke default'}
   else if(a==='shoprst'){delete CFG.settings.shop;delete CFG.settings.economy;await cfgSave();t='Semua harga Shop dikembalikan ke default'}
   else if(a==='lock'){CFG.lock=!CFG.lock;await cfgSave();t=CFG.lock?'Pendaftaran ditutup':'Pendaftaran dibuka'}
   else if(a==='grpsave'){const l=$('gl').value.trim();if(l&&!/^https:\/\/chat\.whatsapp\.com\/[\w-]+/.test(l))throw new Error('Link harus diawali https://chat.whatsapp.com/');CFG.settings=CFG.settings||{};CFG.settings.group_link=l;CFG.settings.intro_template=$('itx').value;await cfgSave();t='Link grup & template disimpan'}
@@ -1532,8 +1620,8 @@ const anImg=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Ima
 document.addEventListener('change',async e=>{if(e.target.id!=='an_f')return;const f=e.target.files&&e.target.files[0];ANCV=null;if(!f)return;try{ANCV=await anImg(f);const pv=$('an_pv');if(pv)pv.innerHTML=`<span class="anp"><img src="${ANCV}" alt=""></span>`}catch(x){toast(x.message||'Foto gagal diproses');e.target.value=''}});
 
 const rErr=x=>/function|schema cache|does not exist|PGRST202|42883/i.test((x&&x.message)||'')?'Anime Rush belum aktif di server. Jalankan lah_quiz_v2.sql di Supabase.':((x&&x.message)||'Gagal memuat Anime Rush.');
-const RWD=[[50,150000,20000],[25,75000,10000],[10,30000,5000]];
-const rewardTxt=n=>{const r=RWD[n-1]||RWD[2];return`${r[0]} Platinum · ${fmt(r[1])} LH Coin · ${fmt(r[2])} EXP · lencana`};
+const RWDf=()=>[[rg('rush','w1_plat'),rg('rush','w1_coin'),rg('rush','w1_xp')],[rg('rush','w2_plat'),rg('rush','w2_coin'),rg('rush','w2_xp')],[rg('rush','w3_plat'),rg('rush','w3_coin'),rg('rush','w3_xp')]];
+const rewardTxt=n=>{const RW=RWDf(),r=RW[n-1]||RW[2];return`${r[0]} Platinum · ${fmt(r[1])} LH Coin · ${fmt(r[2])} EXP · lencana`};
 const BDI={rush_champ:['🏆','Juara Rush','#fbbf24'],rush_silver:['🥈','Runner-up Rush','#cbd5e1'],rush_bronze:['🥉','Top 3 Rush','#e2873a']};
 const rushBdg=m=>{const l=BDG[m.uid]||[];if(!l.length)return'';return`<div class="card"><h3 style="margin:0 0 8px">Lencana</h3><div class="ubd">${l.map(x=>{const b=BDI[x.code]||['🎖️',x.code,'#a78bfa'];return`<span style="border-color:${b[2]};color:${b[2]}">${b[0]} ${E(b[1])}</span>`}).join('')}</div></div>`};
 const qTabs=()=>`<div class="seg">${[['rush','Rush'],['board','Peringkat']].map(x=>`<button data-act="qtab" data-a="${x[0]}" class="${x[0]===QT?'on':''}">${x[1]}</button>`).join('')}</div>`;
@@ -1640,11 +1728,77 @@ document.addEventListener('keydown',e=>{const t=(document.activeElement||{}).tag
 document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sg=e.touches.length===1&&!!e.target.closest('#v')&&!e.target.closest(NO)&&!hs(e.target)?1:0},{passive:true});
 document.addEventListener('touchend',e=>{if(!sg||!P||$('md')||dwnMs()>0)return;sg=0;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<80||Math.abs(dy)>40||Math.abs(dx)<Math.abs(dy)*2.5)return;if(['quiz','admin','profile'].includes(CUR)||(CUR==='card'&&ARG))return;const l=SUB()[tabOf()];if(!l)return;const i=l.findIndex(x=>x[0]===CUR),n=l[i+(dx<0?1:-1)];if(i<0||!n)return;navigator.vibrate&&navigator.vibrate(6);go(n[0])},{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('.nv button,.seg button')&&navigator.vibrate)navigator.vibrate(6)},true)}
+
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-act]');if(!b)return;if(b.tagName==='A'&&(b.getAttribute('href')||'#')==='#')e.preventDefault();if(b.dataset.act!=='snd')sfx(b.dataset.go?'nav':'click');if(b.dataset.go){e.preventDefault();return go(b.dataset.go,b.dataset.arg)}
  const f=ACT[b.dataset.act];if(!f)return;let r;try{r=f(b.dataset.a,b.dataset.b,b)}catch(x){toast(x.message||'Terjadi kesalahan');return}if(r&&typeof r.then==='function'){b.disabled=true;try{await r}catch(x){toast(x.message||'Terjadi kesalahan')}finally{b.disabled=false}}});
 document.addEventListener('change',e=>{if(e.target.matches('.opt input'))sfx('click')});
 document.addEventListener('input',e=>{if(e.target.id==='tn')trfPrev();if(e.target.id==='xn')xchPrev();if(e.target.id==='mq')memList();if(e.target.id==='amq'){AQ=e.target.value;amList()}if(e.target.id==='aoq'){AQ2=e.target.value;aoList()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(e.key==='Enter'&&e.target.id==='gn'){const b=document.querySelector('[data-act=gtry]');if(b&&!b.disabled)b.click()}});
+/* ===== CUSTOM BADGE ===== */
+var BST={types:[],owned:[],progress:{},at:0,err:''},BED=null,BTO='';
+const BTH=[['emas','Emas'],['neon','Neon'],['api','Api'],['es','Es'],['galaxi','Galaksi'],['sakura','Sakura'],['toxic','Toxic'],['royal','Royal'],['darah','Crimson'],['void','Void'],['holo','Hologram'],['matrix','Matrix'],['custom','Warna sendiri']],
+ BAN=[['shine','Kilau'],['pulse','Denyut'],['float','Melayang'],['rainbow','Pelangi'],['flame','Berapi'],['glitch','Glitch'],['spark','Bintang'],['none','Diam']],
+ BSH=[['pill','Kapsul'],['shield','Perisai'],['hex','Hexagon'],['ticket','Tiket']],
+ BMT={top_global:'Peringkat 1 Top Global',top_money:'Peringkat 1 Top Money',top_level:'Peringkat 1 Top Level',top_shooter:'Peringkat 1 Horizon Shooter',top_rush:'Peringkat 1 Anime Rush (minggu ini)',top_ttt:'Peringkat 1 TicTacToe',top_daily:'Peringkat 1 Daily Claim',rush_perfect:'Rush sempurna, anime sama, berturut-turut',streak:'Streak absen (hari)',level:'Capai level',kills:'Jumlah kill',ttt_wins:'Menang TicTacToe',quiz_perfect:'Kuis berbeda bernilai sempurna',guess_win:'Menang Tebak Angka',rush_champ:'Jadi juara 1 Rush mingguan'};
+async function bdgLoad(){if(!AUTH){BST={types:[],owned:[],progress:{},at:0,err:''};return}
+ try{const q=await sb.rpc('lah_badge_state');if(q.error)throw q.error;BST=Object.assign({err:''},q.data,{at:Date.now()})}catch(x){BST.err=x.message||'Badge gagal dimuat.';BST.at=Date.now()}}
+const bdgType=id=>BST.types.find(t=>t.id===id);
+const bdgHex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:null;
+const bdgHTML=t=>{const c1=bdgHex(t.c1),c2=bdgHex(t.c2);return`<span class="bdg t-${E(t.theme)} a-${E(t.anim)} s-${E(t.shape)}"${t.theme==='custom'&&c1&&c2?` style="--g1:${c1};--g2:${c2}"`:''}><i>${E(t.icon)}</i>${E(t.name)}</span>`};
+const bdgMine=uid=>BST.owned.filter(o=>o.u===uid).map(o=>Object.assign({},o,{t:bdgType(o.b)})).filter(o=>o.t);
+function cbdg(m){const l=bdgMine(m.uid).filter(o=>o.on).slice(0,3);return l.length?`<div class="cbdg">${l.map(o=>bdgHTML(o.t)).join('')}</div>`:''}
+const bdgPerk=t=>[t.perk_xp?`+${t.perk_xp}% EXP`:'',t.perk_coin?`+${t.perk_coin}% LH Coin`:''].filter(Boolean).join(' · ');
+function bdgCard(m,own){const l=bdgMine(m.uid);if(!l.length&&!own)return'';
+ return`<div class="card"><div class="bdl" style="margin-bottom:8px"><h3 style="margin:0">Badge (${l.length})</h3>${own?'<button class="btn s sm" data-go="badges">Kelola &amp; Toko</button>':''}</div>${l.length?`<div class="cbdg">${l.map(o=>bdgHTML(o.t)).join('')}</div>`:'<p class="mu sm">Belum punya badge.</p>'}</div>`}
+const bdgPrice=t=>+t.price?`${fmt(t.price)} ${t.cur==='plat'?'Platinum':'LH Coin'}`:'Gratis';
+
+/* halaman member */
+const bdgPage=()=>{if(!P)return $('v').innerHTML=needLogin();
+ const mine=bdgMine(P.uid),has=new Set(mine.map(o=>o.b)),shop=BST.types.filter(t=>t.for_sale),auto=BST.types.filter(t=>t.kind==='auto');
+ let h=needActive()+(BST.err?`<div class="note">${E(BST.err)}</div>`:'')+`<div class="card"><h3 style="margin:0">Badge saya (${mine.length})</h3><p class="mu sm">Pasang maksimal 3 di Member Card. Bonus hanya aktif dari badge yang dipasang (total maks +50%).</p>`
+  +(mine.map(o=>`<div class="bdl" style="padding:10px 0;border-top:1px solid var(--bd)"><div style="display:grid;gap:5px;justify-items:start">${bdgHTML(o.t)}<span class="mu sm">${E(o.t.descr)}${bdgPerk(o.t)?' · <b>'+bdgPerk(o.t)+'</b>':''}</span></div><div class="acts" style="margin:0"><button class="btn sm ${o.on?'s':''}" data-act="bdshow" data-a="${o.b}" data-b="${o.on?0:1}">${o.on?'Lepas':'Pasang'}</button>${o.s!=='auto'?`<button class="btn s sm" data-act="bdsend" data-a="${o.b}">Berikan</button>`:''}</div></div>`).join('')||'<p class="mu sm">Belum ada. Beli di toko atau selesaikan tugas di bawah.</p>')+'</div>';
+ h+=`<h2>Toko Badge</h2>`+(shop.length?`<div class="card"><label style="margin-top:0">Beli untuk (kosongkan untuk diri sendiri)</label><input id="bdto" placeholder="username penerima" autocapitalize="none" value="${E(BTO)}"></div>`+shop.map(t=>`<div class="card bdl"><div style="display:grid;gap:5px;justify-items:start">${bdgHTML(t)}<span class="mu sm">${E(t.descr)}${bdgPerk(t)?' · <b>'+bdgPerk(t)+'</b>':''}${t.stock!=null?' · stok '+t.stock:''}</span></div><button class="btn sm" data-act="bdbuy" data-a="${t.id}" ${P.status!=='active'||t.stock===0?'disabled':''}>${t.stock===0?'Habis':bdgPrice(t)}</button></div>`).join(''):'<div class="card c mu">Belum ada badge yang dijual.</div>');
+ h+=`<h2>Badge Otomatis</h2>`+auto.map(t=>{const top=t.metric.startsWith('top_'),v=+BST.progress[t.id]||0,got=has.has(t.id),o=top&&BST.owned.find(x=>x.b===t.id),w=o&&Object.values(ACC).find(m=>m.uid===o.u);
+  return`<div class="card" style="display:grid;gap:6px;justify-items:start">${bdgHTML(t)}<span class="mu sm">${E(t.descr||BMT[t.metric])}${bdgPerk(t)?' · <b>'+bdgPerk(t)+'</b>':''}</span>${got?'<span class="ok2 sm">Sudah kamu dapat ✓</span>':top?`<span class="mu sm">Pemegang sekarang: ${w?'@'+E(w.user):'belum ada'}</span>`:`<div class="bar" style="width:100%"><i style="width:${Math.min(100,v/t.goal*100)}%"></i></div><span class="mu sm">${fmt(Math.min(v,t.goal))} / ${fmt(t.goal)}</span>`}</div>`}).join('');
+ $('v').innerHTML=h;const i=$('bdto');if(i)i.oninput=()=>BTO=i.value};
+TAB.badges='u';
+F.badges=()=>{bdgPage();if(P&&Date.now()-BST.at>5000)bdgLoad().then(()=>{if(CUR==='badges')bdgPage()})};
+{const fc=F.card;F.card=()=>{fc();if(AUTH&&Date.now()-BST.at>30000)bdgLoad().then(()=>{if(CUR==='card')fc()})}}
+
+/* admin (owner) */
+AMENU.push(['bd','star','Custom Badge','Buat, jual, beri badge, dan atur badge otomatis']);
+const bdgBlank=()=>({id:'',name:'',descr:'',icon:'⭐',theme:'emas',anim:'shine',shape:'pill',c1:'#22d3ee',c2:'#7c3aed',kind:'custom',metric:'rush_perfect',goal:3,perk_xp:0,perk_coin:0,price:0,cur:'lah',for_sale:false,stock:null});
+const bdgForm=()=>{const g=i=>$('bf_'+i),n=i=>Math.max(0,Math.floor(+g(i).value||0));
+ return Object.assign(BED,{name:g('name').value,descr:g('descr').value,icon:g('icon').value.trim(),theme:g('theme').value,anim:g('anim').value,shape:g('shape').value,c1:g('c1').value,c2:g('c2').value,kind:g('kind').value,metric:g('metric').value,goal:Math.max(1,n('goal')),perk_xp:Math.min(50,n('perk_xp')),perk_coin:Math.min(50,n('perk_coin')),price:n('price'),cur:g('cur').value,for_sale:g('sale').checked,stock:g('stock').value===''?null:n('stock')})};
+const bdgLive=()=>{const d=bdgForm(),a=d.kind==='auto';$('bf_prev').innerHTML=bdgHTML(Object.assign({},d,{name:d.name||'TEKS BADGE'}));$('bf_auto').style.display=a?'':'none';$('bf_shop').style.display=a?'none':'';$('bf_col').style.display=d.theme==='custom'?'flex':'none';$('bf_goalw').style.display=d.metric.startsWith('top_')?'none':''};
+const bdgAdmin=()=>{const d=BED||(BED=bdgBlank()),opt=(l,v)=>l.map(x=>`<option value="${x[0]}"${x[0]===v?' selected':''}>${x[1]}</option>`).join(''),
+  inp=(l,i,v,a)=>`<label>${l}</label><input id="bf_${i}" value="${E(v??'')}" ${a||''}>`,sel=(l,i,o,v)=>`<label>${l}</label><select id="bf_${i}">${opt(o,v)}</select>`,num=(l,i,v)=>`<div style="flex:1;min-width:0">${inp(l,i,v,'type="number" min="0" inputmode="numeric"')}</div>`,
+  msg=MSG?`<div class="note ok">${E(MSG)}</div>`:'';MSG='';
+ let h=AHD('Custom Badge','at')+msg+(BST.err?`<div class="note">${E(BST.err)}</div>`:'')+`<div class="card" id="bf"><h3>${d.id?'Edit badge':'Buat badge baru'}</h3><div class="bdp" id="bf_prev"></div>`
+  +inp('Teks badge (maks 24)','name',d.name,'maxlength="24" placeholder="LEGEND LAH"')+inp('Ikon (emoji)','icon',d.icon,'maxlength="4"')+inp('Keterangan','descr',d.descr,'maxlength="160"')
+  +sel('Warna (template)','theme',BTH,d.theme)+`<div class="acts" id="bf_col" style="margin:8px 0 0"><input type="color" id="bf_c1" value="${E(d.c1||'#22d3ee')}" aria-label="Warna 1" style="flex:1;height:44px"><input type="color" id="bf_c2" value="${E(d.c2||'#7c3aed')}" aria-label="Warna 2" style="flex:1;height:44px"></div>`
+  +sel('Animasi','anim',BAN,d.anim)+sel('Bentuk','shape',BSH,d.shape)+sel('Jenis','kind',[['custom','Custom (dijual / diberikan)'],['auto','Otomatis (selesaikan tugas)']],d.kind)
+  +`<div id="bf_auto">${sel('Tugas','metric',Object.entries(BMT),d.metric||'rush_perfect')}<div id="bf_goalw">${inp('Target','goal',d.goal,'type="number" min="1" inputmode="numeric"')}</div></div>`
+  +`<div id="bf_shop"><label class="bdck"><input type="checkbox" id="bf_sale" ${d.for_sale?'checked':''}> Jual di Toko Badge</label><div class="acts" style="flex-wrap:nowrap;margin:0">${num('Harga','price',d.price)}<div style="flex:1">${sel('Mata uang','cur',[['lah','LH Coin'],['plat','Platinum']],d.cur)}</div></div>${inp('Stok (kosong = tanpa batas)','stock',d.stock,'type="number" min="0" inputmode="numeric"')}</div>`
+  +`<div class="acts" style="flex-wrap:nowrap;margin:0">${num('Bonus EXP % (maks 50)','perk_xp',d.perk_xp)}${num('Bonus LH Coin % (maks 50)','perk_coin',d.perk_coin)}</div><p class="mu sm">Bonus berlaku untuk hadiah Absen, Kuis, Anime Rush, dan Tebak Angka.</p><div class="acts"><button class="btn" data-act="bdsave">${d.id?'Simpan perubahan':'Buat badge'}</button>${d.id?'<button class="btn s" data-act="bdnew">Batal</button>':''}</div></div>`;
+ const custom=BST.types.filter(t=>t.kind==='custom');
+ h+=`<div class="card"><h3>Beri / cabut badge</h3>${custom.length?`<label style="margin-top:0">Badge</label><select id="bg_b">${custom.map(t=>`<option value="${t.id}">${E(t.icon)} ${E(t.name)}</option>`).join('')}</select><label>Username member</label><input id="bg_u" autocapitalize="none" placeholder="username"><div class="acts"><button class="btn" data-act="bdgive" data-a="0">Beri</button><button class="btn dg" data-act="bdgive" data-a="1">Cabut</button></div>`:'<p class="mu sm">Buat badge custom dulu.</p>'}</div>`;
+ h+=`<h2>Semua badge (${BST.types.length})</h2>`+BST.types.map(t=>`<div class="card bdl"><div style="display:grid;gap:5px;justify-items:start">${bdgHTML(t)}<span class="mu sm">${t.kind==='auto'?E(BMT[t.metric])+(t.metric.startsWith('top_')?'':' ('+fmt(t.goal)+')'):t.for_sale?'Dijual '+bdgPrice(t):'Hanya diberikan'} · ${t.owners} pemilik${bdgPerk(t)?' · '+bdgPerk(t):''}</span></div><div class="acts" style="margin:0"><button class="btn s sm" data-act="bdedit" data-a="${t.id}">Edit</button><button class="btn dg sm" data-act="bddel" data-a="${t.id}">Hapus</button></div></div>`).join('');
+ $('v').innerHTML=h;$('bf').oninput=$('bf').onchange=bdgLive;bdgLive()};
+{const fa=F.admin;F.admin=async()=>{if(AT!=='bd'||!P||P.role!=='owner')return fa();bdgAdmin();if(Date.now()-BST.at>30000){await bdgLoad();if(CUR==='admin'&&AT==='bd'){bdgForm();bdgAdmin()}}}}
+
+const bdgRun=async(fn,p,ok)=>{const q=await sb.rpc(fn,p);if(q.error)throw new Error(q.error.message);await load();if(ok)toast(ok);R()};
+Object.assign(ACT,{
+ async bdshow(id,on){await bdgRun('lah_badge_show',{p_badge:id,p_on:on==='1'})},
+ async bdbuy(id){const t=bdgType(id),to=BTO.trim().replace(/^@/,'');if(!await askC(`Beli badge ${t.name} (${bdgPrice(t)})${to?' untuk @'+to:''}?`,'Beli',false))return;await bdgRun('lah_badge_buy',{p_badge:id,p_to:to||null},'Badge berhasil dibeli');BTO=''},
+ async bdsend(id){const to=(prompt('Berikan badge ini ke username siapa? Badge akan pindah dari akunmu.')||'').trim();if(to)await bdgRun('lah_badge_send',{p_badge:id,p_to:to},'Badge sudah diberikan')},
+ async bdsave(){const d=bdgForm();if(!d.name.trim())throw new Error('Teks badge wajib diisi');const p=Object.assign({},d,{id:d.id||null});delete p.owners;delete p.created_at;MSG='Badge disimpan';const q=await sb.rpc('lah_badge_save',{p});if(q.error){MSG='';throw new Error(q.error.message)}BED=null;await load();R()},
+ bdnew(){BED=null;R()},
+ bdedit(id){BED=Object.assign(bdgBlank(),bdgType(id));BED.metric=BED.metric||'rush_perfect';R();scrollTo(0,0)},
+ async bddel(id){if(!await askC('Hapus badge '+bdgType(id).name+'?\nBadge akan hilang dari semua pemiliknya.'))return;if(BED&&BED.id===id)BED=null;await bdgRun('lah_badge_delete',{p_badge:id},'Badge dihapus')},
+ async bdgive(rv){const u=$('bg_u').value.trim();if(!u)throw new Error('Isi username dulu');await bdgRun('lah_badge_give',{p_badge:$('bg_b').value,p_to:u,p_revoke:rv==='1'},rv==='1'?'Badge dicabut':'Badge diberikan')}
+});
+
 (async()=>{try{const t=localStorage.getItem('lah_theme');if(t)document.documentElement.dataset.t=t}catch(e){}
  $('v').innerHTML='<p class="ldg c">Loading...</p><div class="sk"></div><div class="sk" style="height:80px"></div><div class="sk"></div>';
  try{await Promise.race([load(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))])}catch(e){console.error(e);toast('Server belum merespons. Coba muat ulang bila data belum muncul.')}
@@ -1652,22 +1806,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(e.key===
  const bt=$('boot');if(bt)bt.remove();})();
 /* ===== Pemilih tab (pengganti deretan tab) & tombol x modal ===== */
 {const CH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
- const closePk=()=>document.querySelectorAll('.pk.open').forEach(x=>x.classList.remove('open'));
+ const IC={"attend": "<path d=\"m5 12 5 5L20 7\"/>", "shop": "<path d=\"M6 8h12l1 13H5zM9 8a3 3 0 0 1 6 0\"/>", "transfer": "<path d=\"M7 7h13l-4-4M17 17H4l4 4\"/>", "redeem": "<path d=\"M3 9h18v12H3zM12 9v12M12 9C7 9 6 3 9 3s3 6 3 6 0-6 3-6 2 6-3 6\"/>", "members": "<circle cx=\"9\" cy=\"8\" r=\"4\"/><path d=\"M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6\"/>", "board": "<path d=\"M7 4h10v5a5 5 0 0 1-10 0zM7 6H3a4 4 0 0 0 4 5M17 6h4a4 4 0 0 1-4 5M12 14v6M8 21h8\"/>", "news": "<path d=\"M3 11v3h4l9 5V6L7 11zM19 9a5 5 0 0 1 0 7\"/>", "rules": "<path d=\"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4\"/>", "admins": "<path d=\"M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z\"/>", "partners": "<path d=\"M9 15l6-6M10 6l2-2a5 5 0 0 1 7 7l-2 2M14 18l-2 2a5 5 0 0 1-7-7l2-2\"/>"};
  const enhance=()=>{document.querySelectorAll('main .seg').forEach(sg=>{
-  const bs=[...sg.children].filter(b=>b.tagName==='BUTTON');
-  const off=bs.length<2||sg.style.display==='none';
-  let pk=sg._pk;
-  if(!pk||!pk.isConnected){pk=sg._pk=document.createElement('div');pk.className='pk'+(sg.id==='seg'?' top':'');sg.before(pk);sg.classList.add('pkd')}
-  pk.hidden=off;if(off){pk.dataset.sig='';return}
-  const sig=bs.map(b=>b.innerHTML+(b.classList.contains('on')?'*':'')).join('|');if(pk.dataset.sig===sig)return;pk.dataset.sig=sig;
-  const cur=bs.find(b=>b.classList.contains('on'))||bs[0],lbl=sg.id==='seg'?'MENU':'PILIH';
-  pk.innerHTML=`<button type="button" class="pkb" aria-haspopup="listbox"><small>${lbl}</small><span class="cur">${cur.innerHTML}</span>${CH}</button><div class="pkl" role="listbox">${bs.map((b,i)=>`<button type="button" role="option" data-i="${i}" class="${b===cur?'on':''}">${b.innerHTML}</button>`).join('')}</div>`;
-  pk.querySelector('.pkb').onclick=e=>{e.stopPropagation();const o=pk.classList.contains('open');closePk();if(!o)pk.classList.add('open')};
-  pk.querySelectorAll('.pkl button').forEach(o=>o.onclick=e=>{e.stopPropagation();closePk();const t=[...sg.children].filter(b=>b.tagName==='BUTTON')[+o.dataset.i];if(t&&t!==cur)t.click()})})};
+  const bs=[...sg.children].filter(b=>b.tagName==='BUTTON');if(!bs.length)return;
+  let v;
+  if(sg.id==='seg'){const g=bs[0].dataset.go;v=g==='attend'?'tile':g==='members'?'cap':bs.length>1?'sw':'';
+   if(v==='tile'||v==='cap')bs.forEach(b=>{if(b.querySelector('svg')||!IC[b.dataset.go])return;const t=b.textContent.trim();b.setAttribute('aria-label',t);b.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.dataset.go]}</svg><span>${b.innerHTML}</span>`})}
+  else v=bs.length<4?'sw':bs.length===4?'line':'';
+  if(sg.dataset.v!==v)sg.dataset.v=v})};
  const addX=()=>{document.querySelectorAll('.md:not(.cfm)').forEach(m=>{if(m.querySelector('.mxb')||m.querySelector('.sqh'))return;const b=document.createElement('button');b.className='mxb';b.type='button';b.dataset.act=m.id==='bty'?'btyclose':'mclose';b.setAttribute('aria-label','Tutup');b.textContent='✕';m.appendChild(b)})};
  let q=0;const run=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{enhance();addX()}catch(e){}})};
- document.addEventListener('click',e=>{if(!e.target.closest('.pk'))closePk()},true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closePk()});
  new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});run()}
 </script><style>.tg3{display:grid;gap:3px;margin:12px 0;padding:0;position:relative;background:linear-gradient(135deg,#22d3ee,#8b5cf6 50%,#ff2da6);border:10px solid #090617;border-radius:22px;box-shadow:0 0 0 1px #4c2a8a,0 0 34px #7c3aed66,0 18px 40px #0008}
 .tg3 button{aspect-ratio:1;min-width:0;padding:0;border:0;opacity:1;background:radial-gradient(circle,#1a1338,#090617 80%);cursor:pointer;touch-action:manipulation}
@@ -1751,10 +1899,40 @@ F.ttt=()=>{if(!P)return $('v').innerHTML=needLogin();if(P.status!=='active')retu
     g.board=g.board.slice(0,+v)+g.me+g.board.slice(+v+1);g.turn=3-g.me;draw();
     try{const r=await q('lah_ttt_play',{p_id:g.id,p_pos:+v});if(g.bot)await new Promise(f=>setTimeout(f,450-(Date.now()-t0)));sq++;Object.assign(g,r);draw();
      if(g.status==='done'){delete seen['p'+g.id];result(g);load().catch(()=>{})}}catch(err){await sync();throw err}return}
-   if(x==='yes'||x==='no'){const g=L.find(g=>g.id===v);if(x==='yes'&&!confirm('Pasang taruhan '+fmt(g.bet)+' LH Coin?'))return;await q('lah_ttt_join',{p_id:v,p_yes:x==='yes'});if(x==='yes')cur=v}
-   if(x==='quit'){if(!confirm('Yakin?'))return;await q('lah_ttt_quit',{p_id:cur})}
+   if(x==='yes'||x==='no'){const g=L.find(g=>g.id===v);if(x==='yes'&&!await ask('Terima tantangan?','Kamu akan memasang taruhan '+fmt(g.bet)+' LH Coin.',{ok:'Terima'}))return;await q('lah_ttt_join',{p_id:v,p_yes:x==='yes'});if(x==='yes')cur=v}
+   if(x==='quit'){if(!await ask('Keluar dari game?','Jika lawan sedang bermain, kamu bisa dianggap kalah.',{ok:'Keluar'}))return;await q('lah_ttt_quit',{p_id:cur})}
    await sync();if(x==='inv'||x==='yes'||x==='no'||x==='quit')load().catch(()=>{})
   }catch(err){toast(err.message)}finally{busy=0}}};
 let n=0;setInterval(()=>{if(!AUTH){L=[];cur=null;return}if(document.hidden||busy)return;if($('ttt')?1:n%20===0)sync().catch(()=>{});n++},1000)}
+</script>
+<script>
+/* ---------- Notifikasi ---------- */
+{let L=[],read=0,top_=null,uid=null,busy=false;
+const $i=i=>document.getElementById(i);
+const badge=()=>{const n=L.filter(x=>x.id>read).length,e=$i('ntn');e.hidden=!n;e.textContent=n>9?'9+':n};
+const when=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function pull(){
+ $i('ntb').style.display=AUTH&&P?'':'none';
+ if(!AUTH||!P){L=[];top_=null;uid=null;const o=$i('ntp');if(o)o.remove();return}
+ if(busy)return;busy=true;
+ try{const me=AUTH.id;if(uid!==me){uid=me;top_=null;L=[]}
+  const [a,b]=await Promise.all([sb.from('lah_notifications').select('*').order('id',{ascending:false}).limit(50),sb.from('lah_notif_read').select('last_id').eq('user_id',me).maybeSingle()]);
+  if(a.error||b.error)return;L=a.data;read=b.data?+b.data.last_id:0;
+  const mx=L.length?+L[0].id:0,fresh=L.filter(x=>x.id>(top_===null?read:top_));
+  if(fresh.length){toast(top_===null?fresh.length+' notifikasi baru':fresh[0].title+(fresh.length>1?' (+'+(fresh.length-1)+' lagi)':''));if(top_!==null){sfx('tinv');load().catch(()=>{})}}
+  top_=mx;badge()}
+ finally{busy=false}}
+function open_(){
+ const d=document.createElement('div');d.id='ntp';
+ const owner=P.role==='owner';
+ d.innerHTML=`<div class="card"><div class="nth"><h3>Notifikasi</h3>${owner?'<button data-x="cast">+ Kirim info</button>':''}<button data-x="close">Tutup</button></div>${L.map(x=>`<button class="nti${x.id>read?' new':''}" data-l="${E(x.link||'')}"><b>${E(x.title)}</b><span>${E(x.body)}</span><small>${x.user_id?'':'Info umum · '}${when(x.created_at)}</small></button>`).join('')||'<p class="mu">Belum ada notifikasi.</p>'}</div>`;
+ d.onclick=async e=>{e.stopPropagation();if(e.target===d||e.target.dataset.x==='close')return d.remove();
+  if(e.target.dataset.x==='cast'){const v=await ask('Kirim info','Akan muncul di notifikasi semua member.',{ok:'Kirim',fields:[['Judul',100],['Isi info',500,1]]});if(!v)return;const h=v[0],t=v[1];const r=await sb.rpc('lah_owner_broadcast',{p_title:h,p_body:t});if(r.error)return toast(r.error.message);d.remove();return pull()}
+  const i=e.target.closest('.nti');if(i){d.remove();const l=i.dataset.l;if(l)go(l)}};
+ document.body.appendChild(d);
+ if(L.length&&+L[0].id>read){read=+L[0].id;badge();sb.from('lah_notif_read').upsert({user_id:AUTH.id,last_id:read}).then(()=>{})}}
+$i('ntb').onclick=async e=>{e.stopPropagation();if($i('ntp'))return;await pull().catch(()=>{});if(P)open_()};
+let k=0;setInterval(()=>{if(document.hidden)return;if(k++%15===0||uid!==(AUTH&&P?AUTH.id:null))pull().catch(()=>{})},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})});}
 </script>
 </body></html>
