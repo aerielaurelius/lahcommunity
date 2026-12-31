@@ -1302,7 +1302,7 @@ const cartIc=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"
    - Pada game PvP (seperti Horizon Shooter), boost adalah BONUS untuk pemain saja: EXP lawan TIDAK dikurangi lebih dari EXP dasar yang dirampas.
    - Beri flag boost:true di objek game agar kartu menampilkan label "Boost EXP aktif", dan tampilkan bonusnya di hasil game. */
 const GAMES=[
- {id:'nono',n:'Nanogram',t:'Bentuk gambar dari angka',go:'nono',shop:'role',boost:true,d:'Isi kotak sesuai petunjuk angka sampai gambarnya terbentuk. Kamu punya 3 nyawa.',h:['Pilih Easy (5×5), Medium (10×10), atau Hard (15×15).','Angka = panjang kelompok kotak terisi di baris atau kolom itu, dipisah minimal 1 kotak kosong.','Salah isi mengurangi 1 nyawa. Mode Tandai X bebas dipakai tanpa risiko.','Hadiah: Easy 500 koin + 50 EXP, Medium 1.500 + 150, Hard 4.000 + 400. Maks 5 kemenangan berhadiah per tingkat per hari.']},
+ {id:'nono',n:'Nanogram',t:'Bentuk gambar dari angka',go:'nono',shop:'role',boost:true,d:'Isi kotak sesuai petunjuk angka sampai gambarnya terbentuk. Kamu punya 3 nyawa.',h:['Pilih Easy (5×5), Medium (10×10), atau Hard (15×15).','Angka = panjang kelompok kotak terisi di baris atau kolom itu, dipisah minimal 1 kotak kosong.','Salah isi atau salah tanda X mengurangi 1 nyawa.','Hadiah: Easy 500 koin + 50 EXP, Medium 1.500 + 150, Hard 4.000 + 400. Maks 5 kemenangan berhadiah per tingkat per hari.']},
  {id:'quiz',n:'Anime Rush',t:'Kuis 60 detik · Peringkat',go:'quiz',shop:'role',boost:true,d:'Jawab soal anime secepat mungkin dalam 60 detik dengan 3 nyawa. Bangun combo, kumpulkan LH Coin dan EXP, lalu rebut puncak peringkat mingguan untuk hadiah Platinum dan lencana.',h:['Tekan Mulai Rush (maks 5x per anime per hari).','Jawab cepat: combo dan kecepatan menambah skor.','Jawaban salah mengurangi nyawa dan memutus combo.','Top 3 mingguan klaim Platinum, LH Coin, EXP, dan lencana.','Role premium di Shop menambah Boost EXP.']},
  {id:'chess',n:'Catur LAH',t:'Main dengan Player · Lawan NEKOLAH',go:'chess',shop:'role',d:'Duel dengan teman atau lawan NEKOLAH untuk hadiah LH Coin.',h:['Main dengan Player: buat undangan untuk duel taruhan dengan teman.','Lawan NEKOLAH: makin singkat waktunya, makin besar hadiahnya (50.000 – 150.000 koin, maks 10x per hari).']},
  {id:'shooter',n:'Horizon Shooter',t:'Duel antar member',go:'shooter',shop:'equip',boost:true,d:'Duel tembak-menembak melawan member lain. Kena merampas sebagian LH Coin dan EXP target (rincian ada di Cara main). Menembak lawan yang jauh lebih lemah memberi hadiah lebih kecil. Member baru dilindungi 3 hari.',h:['Beli Glock-19 dan peluru 9mm di Shop → Equipment.','Tekan Play untuk mencari lawan lewat matchmaking (berlaku 10 menit), lalu tekan Bidik.','Pilih zona (kepala, badan, kaki) dan tekan Tembak.','Bertahan dengan Perisai, Armor, Potion, dan Anti Pencurian.']}];
@@ -1316,19 +1316,31 @@ const openGame=id=>{const g=GAMES.find(x=>x.id===id);if(!g)return;closeM();const
 /* ---------- Nanogram (hadiah & nyawa dihitung server: lah_nono_start / lah_nono_fill) ---------- */
 let NG=null,NGX=new Set(),NGM=false,NGB=false,NGE='';
 const NGL=[[5,'Easy',500,50],[10,'Medium',1500,150],[15,'Hard',4000,400]];
-const ngCss=`<style>.ngh{display:flex;justify-content:center;gap:8px;font-size:30px;line-height:1;margin:4px 0 10px;color:#ef4444}.ngh i{font-style:normal}.ngh .off{opacity:.2}
-.ngg{display:grid;gap:1px;max-width:460px;margin:0 auto;user-select:none}.ngg span{display:flex;font-weight:800;font-size:11px;line-height:1.1;color:var(--a)}
-.ngc{justify-content:flex-end;align-items:center;flex-direction:column;padding-bottom:3px}.ngr{justify-content:flex-end;align-items:center;gap:3px;padding-right:4px;white-space:nowrap}
-.ngg button{aspect-ratio:1;min-width:0;padding:0;border:1px solid #94a3b866;border-radius:2px;background:#94a3b822;color:inherit;font-weight:800;font-size:11px;cursor:pointer}
-.ngg button.on{background:var(--a);border-color:var(--a)}.ngg button.bad{color:#ef4444;border-color:#ef4444}.ngg button.br{margin-right:3px}.ngg button.bb{margin-bottom:3px}</style>`;
+const ngCss=`<style>
+.ngw{padding:14px 8px}.ngh{display:flex;justify-content:center;gap:10px;margin-bottom:12px}.ngh svg{width:30px;height:30px;fill:#fb4667;filter:drop-shadow(0 0 7px #fb466799)}.ngh svg.off{fill:#ffffff1f;filter:none}.ngh svg.lose{animation:nglose .6s}
+.ngg{display:grid;gap:3px;max-width:440px;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent}.ngg.n15{gap:1px}
+.ngc,.ngr{display:flex;justify-content:flex-end;align-items:center;background:#a78bfa1a;border-radius:8px;font-weight:800;font-size:13px;line-height:1.15;color:#c4b5fd;transition:opacity .3s}.ngc{flex-direction:column;padding:5px 0}.ngr{gap:4px;padding:0 6px;white-space:nowrap}.ngg .done{opacity:.3}
+.n10 .ngc,.n10 .ngr{font-size:11px}.n15 .ngc,.n15 .ngr{font-size:9px;gap:2px;padding-left:2px;padding-right:2px;border-radius:4px}
+.ngg button{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:22%;background:#2d2650;box-shadow:inset 0 -2px 0 #0004;cursor:pointer;transition:transform .12s}.ngg button.alt{background:#383061}.ngg button:active{transform:scale(.88)}
+.ngg button.on{background:linear-gradient(145deg,#c4b5fd,#d946ef);box-shadow:inset 0 -3px 0 #0003,0 0 8px #d946ef55}
+.ngg button.x:before,.ngg button.x:after,.ngg button.bad:before,.ngg button.bad:after{content:'';position:absolute;left:22%;right:22%;top:50%;height:9%;margin-top:-4.5%;border-radius:9px;background:#8b83b8;transform:rotate(45deg)}.ngg button.x:after,.ngg button.bad:after{transform:rotate(-45deg)}.ngg button.bad:before,.ngg button.bad:after{background:#fb4667}
+.ngg button.miss{box-shadow:inset 0 0 0 3px #fb4667}.ngg button.pop{animation:ngpop .38s cubic-bezier(.3,1.8,.5,1)}.ngg button.shk{animation:ngshk .45s}.ngg button.wait{animation:ngwait .5s infinite alternate}.ngg.win button.on{animation:ngwin .6s both;animation-delay:calc(var(--d)*55ms)}
+.ngm{display:flex;gap:8px;margin:16px 0 8px}.ngm button{flex:1;min-height:48px;border-radius:14px;border:2px solid #a78bfa44;background:none;color:inherit;font-weight:800;font-size:15px;cursor:pointer}.ngm button.sel{border-color:transparent;background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff}
+@keyframes ngpop{0%{transform:scale(.3)}100%{transform:scale(1)}}@keyframes ngshk{20%,60%{transform:translateX(-5px) rotate(-6deg)}40%,80%{transform:translateX(5px) rotate(6deg)}}@keyframes ngwait{to{opacity:.45;transform:scale(.9)}}@keyframes nglose{30%{transform:scale(1.6) rotate(-12deg)}60%{transform:scale(.8) rotate(10deg)}}@keyframes ngwin{50%{transform:scale(1.18) rotate(8deg);filter:brightness(1.6)}}
+@media(prefers-reduced-motion:reduce){.ngg *,.ngh *{animation:none!important;transition:none!important}}</style>`;
+let NGA=-1;
+const ngHeart='M12 21s-9-5.6-9-12.2C3 5.6 5.4 3.5 8 3.5c1.7 0 3.2.9 4 2.3.8-1.4 2.3-2.3 4-2.3 2.6 0 5 2.1 5 5.300C21 15.400 12 21 12 21z';
 const ngDraw=()=>{if(CUR!=='nono')return;const v=$('v');
  if(!NG){v.innerHTML=ngCss+`<div class="card c"><h3 style="margin-top:0">Nanogram</h3><p class="mu sm">Bentuk gambar tersembunyi dari angka.</p>${NGL.map(l=>`<button class="btn w" style="margin-top:8px" data-ng="s${l[0]}">${l[1]} ${l[0]}×${l[0]} · ${fmt(l[2])} koin + ${l[3]} EXP</button>`).join('')}<div class="err">${E(NGE)}</div></div>`}
- else{const g=NG,n=g.n,end=g.status!=='play';let h=`<span></span>`+g.cols.map(c=>`<span class="ngc">${c.map(x=>`<b>${x}</b>`).join('')}</span>`).join('');
-  for(let r=0;r<n;r++){h+=`<span class="ngr">${g.rows[r].map(x=>`<b>${x}</b>`).join('')}</span>`;
-   for(let c=0;c<n;c++){const i=r*n+c,on=g.open.includes(i)||(end&&g.sol[i]==='1'),bad=g.wrong.includes(i);
-    h+=`<button data-ng="c${i}" aria-label="Baris ${r+1} kolom ${c+1}" class="${on?'on':bad?'bad':''}${c%5===4&&c<n-1?' br':''}${r%5===4&&r<n-1?' bb':''}">${on?'':bad||NGX.has(i)?'×':''}</button>`}}
-  v.innerHTML=ngCss+`<div class="card" style="padding:12px 8px"><div class="ngh" aria-label="Sisa nyawa ${g.lives}">${[0,1,2].map(i=>`<i class="${i<g.lives?'':'off'}">♥</i>`).join('')}</div><div class="ngg" style="grid-template-columns:auto repeat(${n},minmax(0,1fr))">${h}</div><div class="err">${E(NGE)}</div>
-  <div class="seg" style="margin-top:10px"><button data-ng="m0" class="${NGM?'':'on'}">Isi kotak</button><button data-ng="m1" class="${NGM?'on':''}">Tandai X</button></div><button class="btn s w" data-ng="x">Keluar</button></div>`}
+ else{const g=NG,n=g.n,end=g.status!=='play',on=i=>g.open.includes(i)||(end&&g.sol[i]==='1'),seq=[...Array(n).keys()];
+  const done=(cl,ids)=>ids.filter(i=>g.open.includes(i)).length===cl.reduce((a,b)=>a+b,0)?' done':'';
+  let h=`<span></span>`+g.cols.map((cl,c)=>`<span class="ngc${done(cl,seq.map(r=>r*n+c))}">${cl.map(x=>`<b>${x}</b>`).join('')}</span>`).join('');
+  for(let r=0;r<n;r++){h+=`<span class="ngr${done(g.rows[r],seq.map(c=>r*n+c))}">${g.rows[r].map(x=>`<b>${x}</b>`).join('')}</span>`;
+   for(let c=0;c<n;c++){const i=r*n+c,bad=NGX.has(i),empty=g.wrong.includes(i);
+    const k=[bad?(on(i)?'on miss':'bad'):on(i)?'on':empty?'x':'',((r/5|0)+(c/5|0))%2?'alt':'',i===NGA?(bad?'shk':'pop'):''].join(' ');
+    h+=`<button data-ng="c${i}" aria-label="Baris ${r+1} kolom ${c+1}" class="${k}" style="--d:${r+c}"></button>`}}
+  v.innerHTML=ngCss+`<div class="card ngw"><div class="ngh" aria-label="Sisa nyawa ${g.lives}">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<g.lives?'':'off'}${i===g.lives&&NGX.has(NGA)?' lose':''}"><path d="${ngHeart}"/></svg>`).join('')}</div><div class="ngg n${n}${g.status==='won'?' win':''}" style="grid-template-columns:auto repeat(${n},minmax(0,1fr))">${h}</div><div class="err">${E(NGE)}</div>
+  <div class="ngm"><button data-ng="m0" class="${NGM?'':'sel'}">■ Isi kotak</button><button data-ng="m1" class="${NGM?'sel':''}">✕ Tandai X</button></div><button class="btn s w" data-ng="x">Keluar</button></div>`;NGA=-1}
  v.querySelectorAll('[data-ng]').forEach(b=>b.onclick=()=>ngTap(b.dataset.ng))};
 const ngEnd=()=>{const g=NG,win=g.status==='won';closeM();const m=document.createElement('div');m.className='md';m.id='md';
  m.innerHTML=`<div class="mdb in c"><h3>${win?'Selesai!':'Nyawa habis'}</h3><p>${win?'Gambarnya: <b>'+E(g.name||'')+'</b><br>'+(g.coin||g.xp?'+'+fmt(g.coin)+' LH Coin · +'+fmt(g.xp)+' EXP':'Jatah hadiah tingkat ini hari ini sudah habis.'):'Coba lagi dengan gambar baru.'}</p><button class="btn w" id="ngn">Lanjut</button><button class="btn s w" id="ngq" style="margin-top:8px">Keluar</button></div>`;
@@ -1338,9 +1350,8 @@ const ngStart=async n=>{if(NGB)return;NGB=true;NGE='';try{const q=await sb.rpc('
 const ngTap=async k=>{const t=k[0],a=+k.slice(1);
  if(t==='s')return ngStart(a);if(t==='x'){NG=null;return go('games')}if(t==='m'){NGM=!!a;return ngDraw()}
  const g=NG;if(NGB||!g||g.status!=='play'||g.open.includes(a)||g.wrong.includes(a))return;
- if(NGM){NGX.has(a)?NGX.delete(a):NGX.add(a);return ngDraw()}
- if(NGX.has(a))return;NGB=true;NGE='';
- try{const q=await sb.rpc('lah_nono_fill',{p_id:g.id,p_i:a});if(q.error)throw q.error;if(NG&&NG.id===g.id){NG=q.data;ngDraw();if(NG.status!=='play'){if(NG.status==='won')sfx('win');ngEnd();load().catch(()=>{})}}}catch(x){NGE=x.message||'Koneksi bermasalah, coba lagi.';ngDraw()}NGB=false};
+  NGB=true;NGE='';const el=$('v').querySelector(`[data-ng="c${a}"]`);if(el)el.classList.add('wait');
+ try{const q=await sb.rpc(NGM?'lah_nono_mark':'lah_nono_fill',{p_id:g.id,p_i:a});if(q.error)throw q.error;if(NG&&NG.id===g.id){NG=q.data;NGA=a;if(q.data.ok===false)NGX.add(a);ngDraw();if(NG.status!=='play'){if(NG.status==='won')sfx('win');const id=NG.id;setTimeout(()=>{if(CUR==='nono'&&NG&&NG.id===id)ngEnd()},NG.status==='won'?g.n*110+600:700);load().catch(()=>{})}}}catch(x){NGE=x.message||'Koneksi bermasalah, coba lagi.';ngDraw()}NGB=false};
 F.nono=()=>{if(!P)return $('v').innerHTML=needLogin();if(P.status!=='active')return $('v').innerHTML=needActive();if(NG&&NG.status!=='play')NG=null;ngDraw()};
 const xchPrev=()=>{const e=$('xp');if(!e)return;const n=Math.floor(+$('xn').value);if(!(n>=1)){e.innerHTML='Kamu punya '+fmt(P.plat)+' Platinum.';return}e.innerHTML=`Kamu dapat <b>${fmt(n*PLT_SELL)}</b> <i class="cg"></i> LH Coin${n>P.plat?' <span style="color:#f87171">(Platinum kurang)</span>':''}`};
 const trfPrev=()=>{const e=$('tf');if(!e)return;const n=Math.floor(+$('tn').value);if(!(n>=1)){e.innerHTML='Biaya admin 2% dari jumlah transfer (minimal 1 LH Coin).';return}const f=XF(n),t=n+f;e.innerHTML=`Penerima dapat <b>${fmt(n)}</b> · biaya admin <b>${fmt(f)}</b><br>Total dipotong dari saldomu: <b>${fmt(t)}</b> LH Coin${t>P.pts?' <span style="color:#f87171">(saldo kurang)</span>':''}`};
