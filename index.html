@@ -921,11 +921,12 @@ const warnCard=m=>{const l=wLv(m),ed=can('ban')&&!isStaff(m);return`<div class="
 
 /* ===== Maintenance: server (lah_pre_request) yang mengunci, ini tampilannya ===== */
 let MT=false,MTB=false;const OWNQ=new URLSearchParams(location.search).has('owner');
-const mtShow=on=>{let e=$('mt');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='mt';e.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;text-align:center;font-weight:800;font-size:18px;background:var(--bg);color:var(--tx)';e.textContent='Website sedang Maintenance, harap coba lagi nanti';document.body.appendChild(e)}};
+const mtShow=on=>{let e=$('mt');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='mt';e.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;text-align:center;font-weight:800;font-size:18px;background:var(--bg);color:var(--tx)';e.innerHTML='<div>Website sedang Maintenance, harap coba lagi nanti<br><a href="?owner" style="display:inline-block;margin-top:32px;font-size:12px;font-weight:600;color:var(--mu)">Masuk sebagai Owner</a></div>';document.body.appendChild(e)}};
 async function mtCheck(){
  const r=await sb.rpc('lah_maintenance_get');if(r.error)return MTB;
  MT=!!r.data;let own=false;
  if(MT&&AUTH){const q=await sb.from('profiles').select('role,status').eq('id',AUTH.id).maybeSingle();own=!!q.data&&q.data.role==='owner'&&q.data.status==='active'}
+ if(MT&&AUTH&&!own&&OWNQ){await sb.auth.signOut();AUTH=null}
  MTB=MT&&!own;mtShow(MTB&&!(OWNQ&&!AUTH));return MTB}
 setInterval(()=>{if(document.hidden)return;const was=MTB;mtCheck().then(b=>{if(was&&!b)location.reload()}).catch(()=>{})},20000);
 async function load(){
@@ -981,7 +982,7 @@ const TAB={home:'h',joingroup:'h',members:'c',admins:'c',partners:'c',board:'c',
 const SUB=()=>({c:[['members','Member'],['board','Peringkat'],['news','Info'],['rules','Aturan'],['admins','Tim'],['partners','Partner']],a:[['shop','Shop'],['bank','Bank'],['redeem','Redeem']],g:CUR==='games'?null:[['games','← Games']],i:[['news','Pengumuman'],['rules','Aturan']],u:P?[['card','Kartu'],['profile','Profil'],...(canAdm()?[['admin','Admin']]:[])]:[['login','Masuk'],['join','Daftar']]});
 const cpt=n=>{n=+n||0;if(n===Infinity)return'∞';return n>=1e9?+(n/1e9).toFixed(1)+'M':n>=1e6?+(n/1e6).toFixed(1)+'jt':n>=1e4?Math.round(n/1e3)+'rb':n.toLocaleString('id-ID')};
 const tabOf=()=>CUR==='card'&&ARG?'c':TAB[CUR];
-function go(id,arg,pop){if(P&&dwnMs()>0)return;if(id==='loan'||id==='transfer'){BKT=id==='loan'?'pinjam':'kirim';id='bank'}else if(id==='bank')BKT='gate';if(P&&GONE.includes(P.status))id='gone';else if(id==='gone')id='home';if(id==='account')id=P?'card':'login';if(!F[id])id='home';if(!P&&id!=='login'&&id!=='join')id='login';if(id==='admin'&&!canAdm())id='home';if(P&&(id==='login'||id==='join'))id='card';{const o=$('md');if(o)o.remove()}if(id==='admin'&&!arg){AT='';AM=null;AO=null}ARG=arg||null;CUR=id;
+function go(id,arg,pop){if(P&&dwnMs()>0)return;if(id==='loan'||id==='transfer'){BKT=id==='loan'?'pinjam':'kirim';id='bank'}else if(id==='bank')BKT='gate';if(P&&GONE.includes(P.status))id='gone';else if(id==='gone')id='home';if(id==='account')id=P?'card':'login';if(!F[id])id='home';if(!P&&id!=='login'&&id!=='join')id='home';if(id==='admin'&&!canAdm())id='home';if(P&&(id==='login'||id==='join'))id='card';{const o=$('md');if(o)o.remove()}if(id==='admin'&&!arg){AT='';AM=null;AO=null}ARG=arg||null;CUR=id;
  const hs=history.state||{},st={arg:ARG};
  if(pop===1){if(location.hash!=='#'+id)history.replaceState(st,'','#'+id)}
  else if(pop==='init'||hs.m||location.hash==='#'+id)history.replaceState(st,'','#'+id);
@@ -1016,7 +1017,7 @@ const rsLeft=()=>{const m=Math.ceil((864e5-(Date.now()+252e5)%864e5)/6e4);return
 setInterval(()=>document.querySelectorAll('.rsin').forEach(x=>x.textContent=rsLeft()),3e4);
 const mstHTML=d=>{const S=[['members','Aktif','#3fb27f'],['left','Keluar','#8b93a7'],['kicked','Dikick','#e8a33d'],['banned','Diblokir','#e0525c']],v=S.map(x=>d&&d[x[0]]!=null?+d[x[0]]:null),T=v.reduce((a,b)=>a+(b||0),0),pc=i=>T&&v[i]!=null?Math.round(v[i]/T*100)+'%':'–',nm=i=>v[i]!=null?fmt(v[i]):'–';
 return`<div class="kh"><strong>${nm(0)}</strong><span>anggota aktif<small class="mu">${pc(0)} dari ${T?fmt(T):'–'} orang tercatat</small></span></div><div class="kseg">${S.map((x,i)=>v[i]?`<i style="flex:${v[i]};background:${x[2]}"></i>`:'').join('')}</div><div class="klg">${S.slice(1).map((x,i)=>`<div><span class="mu"><i style="background:${x[2]}"></i>${x[1]}</span><b>${nm(i+1)}</b> <small class="mu">${pc(i+1)}</small></div>`).join('')}</div>`};
-F.home=()=>{let h='';const ok0=!!P&&P.status==='active',dn=!!P&&P.last===today();
+F.home=()=>{if(!P){$('v').innerHTML=`<div class="hero c" style="padding:36px 22px"><p style="margin:0;font-size:12px;letter-spacing:2px">LOW ANIME HORIZON</p><h1>Selamat datang di gerbang para pecinta anime</h1><p>Rekomendasi, diskusi, nobar, game, dan teman baru.</p><button class="btn w" data-go="join">Daftar sekarang</button></div><p class="c mu sm">Sudah punya akun? <a href="#login" data-go="login" style="color:var(--a);font-weight:800">Masuk</a></p>`;return}let h='';const ok0=!!P&&P.status==='active',dn=!!P&&P.last===today();
 if(P){const l=lvm(P),pc=l.max?100:Math.min(100,l.into/l.need*100),jam=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Jakarta'}).format(new Date()),sapa=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam',
 o=Object.values(ACC).find(isOw),on=(o&&(o.nama||o.user))||'Owner',
 saldo=(cls,v,t)=>`<div style="flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px"><i class="${cls}"></i> <b data-n="${+v||0}">${cpt(v)}</b> <span class="sm" style="opacity:.7">${t}</span></div>`;
@@ -2028,7 +2029,7 @@ const ACT={
  theme(){const d=document.documentElement,c=d.dataset.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';d.dataset.t=n;$('th').innerHTML=ic(n==='dark'?'sun':'moon',18);try{localStorage.setItem('lah_theme',n)}catch(e){}},
  share(){const u=location.href.split('#')[0],t='Yuk gabung LAH (Low Anime Horizon), komunitas pecinta anime! '+u;navigator.share?navigator.share({title:'LAH',text:t,url:u}).catch(()=>{}):window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},
  async login(){const e=$('le');e.textContent='';try{const r=await fetch(SB_URL+'/functions/v1/lah-gateway',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'login',username:v('lu').toLowerCase(),password:$('lp').value})}),d=await r.json();if(!r.ok)throw new Error(d.error||'Username atau password salah.');const s=await sb.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});if(s.error)throw s.error;await load();if(!P)throw new Error('Profil tidak ditemukan. Hubungi admin LAH.');toast('Selamat datang, '+P.nama);go('home')}catch(x){e.textContent=x.message}},
- async logout(){await sb.auth.signOut();INV=null;SHF=null;SHR=null;KLG=null;STD=STZ();AUTH=P=null;ACC={};await load();go('login')},
+ async logout(){await sb.auth.signOut();INV=null;SHF=null;SHR=null;KLG=null;STD=STZ();AUTH=P=null;ACC={};await load();go('home')},
  rback(){rStep(RS-1)},
  async rnext(){const e=$('je2'),btn=$('rn'),m=rVal(RS);e.textContent=m;if(m||btn.disabled)return;const step=RS;btn.disabled=true;
   try{
@@ -2437,7 +2438,7 @@ Object.assign(ACT,{
 (async()=>{try{const t=localStorage.getItem('lah_theme');if(t)document.documentElement.dataset.t=t}catch(e){}
  $('v').innerHTML='<p class="ldg c">Loading...</p><div class="sk"></div><div class="sk" style="height:80px"></div><div class="sk"></div>';
  try{await Promise.race([load(),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))])}catch(e){console.error(e);toast('Server belum merespons. Coba muat ulang bila data belum muncul.')}
- go(location.hash.slice(1)||'home',(history.state||{}).arg,'init');
+ go((!P&&location.hash==='#login'?'':location.hash.slice(1))||'home',(history.state||{}).arg,'init');
  const bt=$('boot');if(bt){bt.style.cssText+=';transition:opacity .35s;opacity:0;pointer-events:none';setTimeout(()=>bt.remove(),360)}})();
 /* ===== Pemilih tab (pengganti deretan tab) & tombol x modal ===== */
 {const CH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
