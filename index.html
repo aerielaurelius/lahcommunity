@@ -278,7 +278,10 @@ main{position:relative;z-index:5}
 .st.s1{border-color:#38bdf8}.st.s2{border-color:#c084fc;box-shadow:0 0 18px rgba(192,132,252,.22)}.st.s3{border-color:#e11d48;box-shadow:0 0 22px rgba(225,29,72,.28)}.st.s4{border-color:#fb923c;box-shadow:0 0 24px rgba(251,146,60,.28)}
 .st.lk .tb{filter:saturate(.55)}
 .sth{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}.pr{font-weight:800;font-size:15px}
-.pk{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px;font-size:13px}.pk li{display:flex;gap:8px}.pk li:before{content:"✦";color:var(--a);flex:none}
+.tpk{margin:12px 0 14px;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;line-height:1.45}
+.tpk li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tpk li:before{content:"✦";color:var(--a);flex:none}
+.st .btn.own[disabled]{opacity:1;background:rgba(34,197,94,.13);border:1.5px solid rgba(74,222,128,.55);color:#86efac;box-shadow:none;filter:none}
 .gh{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
 .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:480px){.sg{grid-template-columns:repeat(3,1fr)}}
 .mcard.sw{min-height:96px;padding:10px 12px;border-radius:16px;animation:none;box-shadow:none;cursor:pointer;gap:2px;justify-content:flex-end;align-items:flex-start;text-align:left;border:2px solid transparent;font:inherit;color:#fff;width:100%;transition:transform .15s}
@@ -1713,9 +1716,9 @@ F.shop=()=>{if(!P)return $('v').innerHTML=needLogin();
  else{
   if(nx)h+=`<div class="card" style="padding:12px 16px"><div class="sm" style="display:flex;justify-content:space-between;gap:8px"><span>Menuju ${E(nx.name)}</span><b>${CI(nx.cur)} ${fmt(BAL(nx.cur))} / ${fmt(nx.price)}</b></div><div class="bar" style="margin:8px 0 0"><i style="width:${Math.min(100,BAL(nx.cur)/Math.max(1,nx.price)*100)}%"></i></div></div>`;
   h+=[1,2,3,4].map(n=>{const r=TR(n),own=t>=n,nxt=n===t+1,need=r.price-BAL(r.cur);
-   const act=own?`<button class="btn w" disabled>${n===t?'Role aktifmu ✓':'Sudah dimiliki ✓'}</button>`:!nxt?`<button class="btn s w" disabled>${ic('lock',16)} Butuh ${E(TR(n-1).name)} dulu</button>`:`<button class="btn w" data-act="buy" data-a="${n}" ${!ok||need>0?'disabled':''}>Upgrade · ${CI(r.cur)} ${fmt(r.price)}</button>${need>0?`<p class="sm mu c" style="margin:8px 0 0">Kurang ${fmt(need)} ${CN(r.cur)}${r.cur==='plat'?' (Shop → Top Up)':''}</p>`:''}`;
+   const act=own?`<button class="btn w own" disabled>${n===t?'Role aktifmu ✓':'Sudah dimiliki ✓'}</button>`:!nxt?`<button class="btn s w" disabled>${ic('lock',16)} Butuh ${E(TR(n-1).name)} dulu</button>`:`<button class="btn w" data-act="buy" data-a="${n}" ${!ok||need>0?'disabled':''}>Upgrade · ${CI(r.cur)} ${fmt(r.price)}</button>${need>0?`<p class="sm mu c" style="margin:8px 0 0">Kurang ${fmt(need)} ${CN(r.cur)}${r.cur==='plat'?' (Shop → Top Up)':''}</p>`:''}`;
    const pk=['Boost EXP +'+r.boost+'%','Glowing Name '+GNN[n],...(BGS.some(b=>!b.role&&b.need===n)?['Latar kartu: '+BGS.filter(b=>!b.role&&b.need===n).map(b=>b.n).join(', ')]:[]),...(n===4?['Foto profil GIF animasi']:[]),...(n>1?['+ semua keuntungan '+TD[n-1].name]:[])];
-   return`<div class="card st s${n}${!own&&!nxt?' lk':''}"><div class="sth" style="margin-bottom:10px">${TB(n,1)}<div class="pr">${CI(r.cur)} ${fmt(r.price)}</div></div><div class="gp"><span class="gn gn${n}" style="font-size:17px">${nm}</span></div><ul class="pk">${pk.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${act}</div>`}).join('')}
+   return`<div class="card st s${n}${!own&&!nxt?' lk':''}"><div class="sth" style="margin-bottom:10px">${TB(n,1)}<div class="pr">${CI(r.cur)} ${fmt(r.price)}</div></div><div class="gp"><span class="gn gn${n}" style="font-size:17px">${nm}</span></div><ul class="tpk">${pk.map(x=>`<li>${E(x)}</li>`).join('')}</ul>${act}</div>`}).join('')}
  $('v').innerHTML=h};
 
 let SHPT=null;
